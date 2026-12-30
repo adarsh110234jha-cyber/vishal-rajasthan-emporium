@@ -44,11 +44,11 @@ export const DEFAULT_SITE_CONFIG = {
   ],
 
   curatedShapes: [
-    { id: 'outerwear', label: 'Outerwear', subtitle: 'Bandhgalas & Velvet Coats', image: '/images/men-bandhgala-wine.jpg', route: '/menswear?cat=Jackets+%26+Coats', visible: true },
-    { id: 'ethnic', label: 'Ethnic & Kurta Sets', subtitle: 'Chanderi & Handloom', image: '/images/women-anarkali-wine.jpg', route: '/womenswear?cat=Suits+%26+Kurtis', visible: true },
-    { id: 'casuals', label: 'Casuals & Co-ords', subtitle: 'Pure Linen & Drape', image: '/images/women-coord-sand.jpg', route: '/womenswear?cat=Co-ord+Sets', visible: true },
-    { id: 'trousers', label: 'Tailored Trousers', subtitle: 'Pleated & Wide-Leg', image: '/images/detail-men-trousers.jpg', route: '/menswear?cat=Trousers+%26+Denim', visible: true },
-    { id: 'accessories', label: 'Accessories', subtitle: 'Heirloom Shawls & Stoles', image: '/images/detail-women-saree.jpg', route: '/womenswear?cat=Sarees+%26+Lehengas', visible: true },
+    { id: 'outerwear', label: 'Outerwear', subtitle: 'Bandhgalas & Velvet Coats', image: './images/men-bandhgala-wine.jpg', route: '/menswear?cat=Jackets+%26+Coats', visible: true },
+    { id: 'ethnic', label: 'Ethnic & Kurta Sets', subtitle: 'Chanderi & Handloom', image: './images/women-anarkali-wine.jpg', route: '/womenswear?cat=Suits+%26+Kurtis', visible: true },
+    { id: 'casuals', label: 'Casuals & Co-ords', subtitle: 'Pure Linen & Drape', image: './images/women-coord-sand.jpg', route: '/womenswear?cat=Co-ord+Sets', visible: true },
+    { id: 'trousers', label: 'Tailored Trousers', subtitle: 'Pleated & Wide-Leg', image: './images/detail-men-trousers.jpg', route: '/menswear?cat=Trousers+%26+Denim', visible: true },
+    { id: 'accessories', label: 'Accessories', subtitle: 'Heirloom Shawls & Stoles', image: './images/detail-women-saree.jpg', route: '/womenswear?cat=Sarees+%26+Lehengas', visible: true },
   ],
 
   categories: {
@@ -107,7 +107,7 @@ export const DEFAULT_SITE_CONFIG = {
     heroPrimaryCta: 'Customize Your Fit',
     heroSecondaryCta: 'Shop the Collection',
     heroTertiaryCta: 'Explore Lookbook',
-    heroImage: '/images/hero-editorial.jpg',
+    heroImage: './images/hero-editorial.jpg',
     heroStats: [
       { value: '100%', label: 'Authentic Handloom & Pure Cotton' },
       { value: '48 Hrs', label: 'Express Dispatch Across India' },
@@ -136,7 +136,7 @@ export const DEFAULT_SITE_CONFIG = {
     heritageCopy:
       'From natural madder root wines to sunlit desert sandstone creams, every bolt of Chanderi, mulberry silk, and organic cotton is sourced ethically directly from Rajasthani weaving clusters.',
     heritageCta: 'Read Our Brand Story',
-    heritageImage: '/images/about-heritage.jpg',
+    heritageImage: './images/about-heritage.jpg',
   },
 
   collectionText: {
@@ -144,12 +144,12 @@ export const DEFAULT_SITE_CONFIG = {
     menHeading: 'Tailored Regal Ease',
     menCopy:
       'Architectural Bandhgalas, handloom Chanderi kurtas, relaxed flax linen shirts, and tailored double-pleat trousers crafted for modern gentlemen.',
-    menBanner: '/images/men-banner.jpg',
+    menBanner: './images/men-banner.jpg',
     womenEyebrow: 'Womenswear Collection',
     womenHeading: 'Grace Woven in Bordeaux & Sand',
     womenCopy:
       'Luminous Chanderi sarees, sixteen-kali Anarkalis, sculpted velvet blazers, and fluid linen co-ords designed with royal lightness.',
-    womenBanner: '/images/women-banner.jpg',
+    womenBanner: './images/women-banner.jpg',
     kidsEyebrow: 'Kids Heritage Edit • Boys & Girls',
     kidsHeading: 'Soft Pure Cotton, Play-Ready Charm',
     kidsCopy:
@@ -177,7 +177,7 @@ export const DEFAULT_SITE_CONFIG = {
     heritageVisible: true,
     heritageEyebrow: 'Brand Heritage',
     heritageHeading: 'Preserving Quiet Craftsmanship',
-    heritageImage: '/images/about-heritage.jpg',
+    heritageImage: './images/about-heritage.jpg',
     heritageParagraphs: [
       'At Vishal Rajasthan Emporium, luxury never shouts. It lives in the weight of a 290 GSM raw-silk Bandhgala, the cool drape of stone-washed European flax linen, and the cloud-soft mulmul cotton lining sewn into every child’s festive lehenga.',
       'Our house palette — Deep Bordeaux, Wine Crimson, Warm Taupe, and Desert Sand — honours the frescoed havelis of Shekhawati and sandstone courtyards of Jaisalmer while remaining effortlessly wearable from Delhi winters to coastal Mumbai celebrations.',
@@ -187,7 +187,7 @@ export const DEFAULT_SITE_CONFIG = {
     founderRole: 'Founder & Creative Director',
     founderQuote:
       'Every thread carries the patience of Rajasthan’s desert looms. Our promise is simple: royal textiles made comfortable enough to live in and personal enough to pass down.',
-    founderPhoto: '/images/men-bandhgala-wine.jpg',
+    founderPhoto: './images/men-bandhgala-wine.jpg',
     missionVisible: true,
     missionTitle: 'Our Mission',
     missionText:
@@ -214,19 +214,19 @@ export const DEFAULT_SITE_CONFIG = {
     galleryVisible: true,
     galleryHeading: 'Inside the Jaipur Atelier',
     gallery: [
-      { id: 'g1', image: '/images/about-heritage.jpg', caption: 'Hand-block cutting table, Johari Arcade' },
-      { id: 'g2', image: '/images/hero-editorial.jpg', caption: 'Autumn–Festive Sandstone Courtyard Campaign' },
-      { id: 'g3', image: '/images/men-banner.jpg', caption: 'Menswear Tailoring Studio Lookbook' },
-      { id: 'g4', image: '/images/women-banner.jpg', caption: 'Womenswear Handloom Archway Shoot' },
+      { id: 'g1', image: './images/about-heritage.jpg', caption: 'Hand-block cutting table, Johari Arcade' },
+      { id: 'g2', image: './images/hero-editorial.jpg', caption: 'Autumn–Festive Sandstone Courtyard Campaign' },
+      { id: 'g3', image: './images/men-banner.jpg', caption: 'Menswear Tailoring Studio Lookbook' },
+      { id: 'g4', image: './images/women-banner.jpg', caption: 'Womenswear Handloom Archway Shoot' },
     ],
     customBlocks: [], // Admin can add unlimited custom text+image blocks!
   },
 
   // ── E. ADVANCED BRANDING & CUSTOM COLOR PALETTE ────────────────────────────
   branding: {
-    logoRedUrl: '/images/camel-logo-red.png',
-    logoCreamUrl: '/images/camel-logo-cream.png',
-    faviconUrl: '/images/favicon.png',
+    logoRedUrl: './images/camel-logo-red.png',
+    logoCreamUrl: './images/camel-logo-cream.png',
+    faviconUrl: './images/favicon.png',
     activePresetId: 'bordeaux',
     palette: {
       primaryDark: '#531B24',

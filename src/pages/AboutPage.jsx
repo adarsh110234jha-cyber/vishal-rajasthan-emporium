@@ -61,7 +61,7 @@ export const AboutPage = () => {
           <div className="container">
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))', gap: 'clamp(24px, 4vw, 56px)', alignItems: 'center' }}>
               <div style={{ borderRadius: '200px 200px 36px 36px', overflow: 'hidden', border: '6px solid var(--sand-divider)', boxShadow: 'var(--shadow-md)', aspectRatio: '4/3' }}>
-                <img src={ab.heritageImage || '/images/about-heritage.jpg'} alt={ab.heritageHeading} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                <img src={ab.heritageImage || './images/about-heritage.jpg'} alt={ab.heritageHeading} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
               </div>
               <div>
                 <span className="eyebrow">{ab.heritageEyebrow}</span>
@@ -100,7 +100,7 @@ export const AboutPage = () => {
             >
               <div style={{ display: 'flex', justifyContent: 'center' }}>
                 <div style={{ width: 'min(320px, 100%)', aspectRatio: '3/4', borderRadius: '180px 180px 28px 28px', overflow: 'hidden', border: '5px solid var(--sand-divider)' }}>
-                  <img src={ab.founderPhoto || '/images/men-bandhgala-wine.jpg'} alt={ab.founderName} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} />
+                  <img src={ab.founderPhoto || './images/men-bandhgala-wine.jpg'} alt={ab.founderName} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'center 15%' }} />
                 </div>
               </div>
               <div>

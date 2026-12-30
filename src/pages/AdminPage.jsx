@@ -311,7 +311,7 @@ export const AdminPage = () => {
                       bestseller: false,
                       description: 'Newly added garment from the Admin Studio.',
                       care: 'Dry clean recommended.',
-                      images: [newProd.gender === 'women' ? '/images/women-anarkali-wine.jpg' : '/images/men-kurta-wine.jpg'],
+                      images: [newProd.gender === 'women' ? './images/women-anarkali-wine.jpg' : './images/men-kurta-wine.jpg'],
                       colors: [{ name: 'Deep Bordeaux', hex: '#531B24' }],
                       sizes: newProd.gender === 'kids' ? ['4–5Y', '6–7Y', '8–9Y'] : ['S', 'M', 'L', 'XL'],
                     });

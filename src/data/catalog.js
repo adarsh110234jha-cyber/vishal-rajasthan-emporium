@@ -6,11 +6,11 @@
 export const FREE_SHIPPING_THRESHOLD = 2999;
 
 export const CURATED_SHAPES = [
-  { id: 'outerwear', label: 'Outerwear', subtitle: 'Bandhgalas & Velvet Coats', image: '/images/men-bandhgala-wine.jpg', route: '/menswear?cat=Jackets+%26+Coats' },
-  { id: 'ethnic', label: 'Ethnic & Kurta Sets', subtitle: 'Chanderi & Handloom', image: '/images/women-anarkali-wine.jpg', route: '/womenswear?cat=Suits+%26+Kurtis' },
-  { id: 'casuals', label: 'Casuals & Co-ords', subtitle: 'Pure Linen & Drape', image: '/images/women-coord-sand.jpg', route: '/womenswear?cat=Co-ord+Sets' },
-  { id: 'trousers', label: 'Tailored Trousers', subtitle: 'Pleated & Wide-Leg', image: '/images/detail-men-trousers.jpg', route: '/menswear?cat=Trousers+%26+Denim' },
-  { id: 'accessories', label: 'Accessories', subtitle: 'Heirloom Shawls & Stoles', image: '/images/detail-women-saree.jpg', route: '/womenswear?cat=Sarees+%26+Lehengas' },
+  { id: 'outerwear', label: 'Outerwear', subtitle: 'Bandhgalas & Velvet Coats', image: './images/men-bandhgala-wine.jpg', route: '/menswear?cat=Jackets+%26+Coats' },
+  { id: 'ethnic', label: 'Ethnic & Kurta Sets', subtitle: 'Chanderi & Handloom', image: './images/women-anarkali-wine.jpg', route: '/womenswear?cat=Suits+%26+Kurtis' },
+  { id: 'casuals', label: 'Casuals & Co-ords', subtitle: 'Pure Linen & Drape', image: './images/women-coord-sand.jpg', route: '/womenswear?cat=Co-ord+Sets' },
+  { id: 'trousers', label: 'Tailored Trousers', subtitle: 'Pleated & Wide-Leg', image: './images/detail-men-trousers.jpg', route: '/menswear?cat=Trousers+%26+Denim' },
+  { id: 'accessories', label: 'Accessories', subtitle: 'Heirloom Shawls & Stoles', image: './images/detail-women-saree.jpg', route: '/womenswear?cat=Sarees+%26+Lehengas' },
 ];
 
 export const INITIAL_PRODUCTS = [
@@ -36,11 +36,11 @@ export const INITIAL_PRODUCTS = [
     description:
       'Cut in breathable handloom Chanderi silk dyed deep bordeaux, our signature Mewar Kurta features tonal resham embroidery along the mandarin placket and side vents crafted for effortless festive movement.',
     care: 'Dry clean recommended. Steam gently on reverse. Store in muslin bag provided.',
-    images: ['/images/men-kurta-wine.jpg', '/images/detail-men-kurta-wine.jpg', '/images/men-kurta-sand.jpg'],
+    images: ['./images/men-kurta-wine.jpg', './images/detail-men-kurta-wine.jpg', './images/men-kurta-sand.jpg'],
     colors: [
-      { name: 'Deep Bordeaux', hex: '#531B24', image: '/images/men-kurta-wine.jpg', hoverImage: '/images/detail-men-kurta-wine.jpg' },
-      { name: 'Warm Sand', hex: '#C6B7A2', image: '/images/men-kurta-sand.jpg', hoverImage: '/images/men-kurta-wine.jpg' },
-      { name: 'Wine Crimson', hex: '#6A2931', image: '/images/men-nehru-wine.jpg', hoverImage: '/images/detail-men-kurta-wine.jpg' },
+      { name: 'Deep Bordeaux', hex: '#531B24', image: './images/men-kurta-wine.jpg', hoverImage: './images/detail-men-kurta-wine.jpg' },
+      { name: 'Warm Sand', hex: '#C6B7A2', image: './images/men-kurta-sand.jpg', hoverImage: './images/men-kurta-wine.jpg' },
+      { name: 'Wine Crimson', hex: '#6A2931', image: './images/men-nehru-wine.jpg', hoverImage: './images/detail-men-kurta-wine.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -65,10 +65,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Architectural Jodhpuri tailoring meets contemporary ease. Hand-finished with antique brass crested buttons, internal silk piping, and softly canvassed shoulders that contour naturally to your posture.',
     care: 'Specialist dry clean only. Hang on wide cedar shoulder hanger.',
-    images: ['/images/men-bandhgala-wine.jpg', '/images/detail-men-bandhgala.jpg', '/images/men-nehru-wine.jpg'],
+    images: ['./images/men-bandhgala-wine.jpg', './images/detail-men-bandhgala.jpg', './images/men-nehru-wine.jpg'],
     colors: [
-      { name: 'Deep Bordeaux', hex: '#531B24', image: '/images/men-bandhgala-wine.jpg', hoverImage: '/images/detail-men-bandhgala.jpg' },
-      { name: 'Jodhpur Crimson', hex: '#6A2931', image: '/images/men-nehru-wine.jpg', hoverImage: '/images/detail-men-bandhgala.jpg' },
+      { name: 'Deep Bordeaux', hex: '#531B24', image: './images/men-bandhgala-wine.jpg', hoverImage: './images/detail-men-bandhgala.jpg' },
+      { name: 'Jodhpur Crimson', hex: '#6A2931', image: './images/men-nehru-wine.jpg', hoverImage: './images/detail-men-bandhgala.jpg' },
     ],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -93,10 +93,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Garment-washed flax linen woven with soft slub character in sunlit sandstone taupe. Finished with mother-of-pearl buttons and a curved gusseted hem that transitions smoothly from brunch to evening courtyards.',
     care: 'Cold gentle machine wash. Line dry in shade. Warm steam if crisp finish desired.',
-    images: ['/images/men-shirt-linen.jpg', '/images/men-overshirt-sand.jpg', '/images/detail-men-trousers.jpg'],
+    images: ['./images/men-shirt-linen.jpg', './images/men-overshirt-sand.jpg', './images/detail-men-trousers.jpg'],
     colors: [
-      { name: 'Warm Sand', hex: '#C6B7A2', image: '/images/men-shirt-linen.jpg', hoverImage: '/images/men-overshirt-sand.jpg' },
-      { name: 'Ivory Oat', hex: '#E7D8C3', image: '/images/men-overshirt-sand.jpg', hoverImage: '/images/men-shirt-linen.jpg' },
+      { name: 'Warm Sand', hex: '#C6B7A2', image: './images/men-shirt-linen.jpg', hoverImage: './images/men-overshirt-sand.jpg' },
+      { name: 'Ivory Oat', hex: '#E7D8C3', image: './images/men-overshirt-sand.jpg', hoverImage: './images/men-shirt-linen.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -121,10 +121,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'A whisper-light sand-beige silhouette featuring tonal geometric band-collar stitching, sculpted side pockets, and a crisp tailored back yoke.',
     care: 'Dry clean first wash, gentle hand wash in cold water thereafter.',
-    images: ['/images/men-kurta-sand.jpg', '/images/men-kurta-wine.jpg'],
+    images: ['./images/men-kurta-sand.jpg', './images/men-kurta-wine.jpg'],
     colors: [
-      { name: 'Desert Sand', hex: '#D8C6AC', image: '/images/men-kurta-sand.jpg', hoverImage: '/images/men-kurta-wine.jpg' },
-      { name: 'Bordeaux Wine', hex: '#531B24', image: '/images/men-kurta-wine.jpg', hoverImage: '/images/detail-men-kurta-wine.jpg' },
+      { name: 'Desert Sand', hex: '#D8C6AC', image: './images/men-kurta-sand.jpg', hoverImage: './images/men-kurta-wine.jpg' },
+      { name: 'Bordeaux Wine', hex: '#531B24', image: './images/men-kurta-wine.jpg', hoverImage: './images/detail-men-kurta-wine.jpg' },
     ],
     sizes: ['S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -149,10 +149,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Inspired by safari jackets of historic Rajasthan, crafted in structured heavyweight taupe linen with twin flap bellows pockets and horn buttons.',
     care: 'Cold gentle wash or dry clean. Reshape damp.',
-    images: ['/images/men-overshirt-sand.jpg', '/images/men-shirt-linen.jpg'],
+    images: ['./images/men-overshirt-sand.jpg', './images/men-shirt-linen.jpg'],
     colors: [
-      { name: 'Taupe Stone', hex: '#B9A791', image: '/images/men-overshirt-sand.jpg', hoverImage: '/images/men-shirt-linen.jpg' },
-      { name: 'Wine Crimson', hex: '#6A2931', image: '/images/men-bandhgala-wine.jpg', hoverImage: '/images/detail-men-bandhgala.jpg' },
+      { name: 'Taupe Stone', hex: '#B9A791', image: './images/men-overshirt-sand.jpg', hoverImage: './images/men-shirt-linen.jpg' },
+      { name: 'Wine Crimson', hex: '#6A2931', image: './images/men-bandhgala-wine.jpg', hoverImage: './images/detail-men-bandhgala.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -177,10 +177,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'High-waisted double-pleated trousers featuring extended side-tab waist adjusters, French bearer closure, and a sharp fluid drape to the ankle.',
     care: 'Dry clean only. Press with steam cloth.',
-    images: ['/images/detail-men-trousers.jpg', '/images/men-shirt-linen.jpg'],
+    images: ['./images/detail-men-trousers.jpg', './images/men-shirt-linen.jpg'],
     colors: [
-      { name: 'Obsidian Slate', hex: '#2F2C2A', image: '/images/detail-men-trousers.jpg', hoverImage: '/images/men-shirt-linen.jpg' },
-      { name: 'Warm Sand', hex: '#C6B7A2', image: '/images/men-overshirt-sand.jpg', hoverImage: '/images/detail-men-trousers.jpg' },
+      { name: 'Obsidian Slate', hex: '#2F2C2A', image: './images/detail-men-trousers.jpg', hoverImage: './images/men-shirt-linen.jpg' },
+      { name: 'Warm Sand', hex: '#C6B7A2', image: './images/men-overshirt-sand.jpg', hoverImage: './images/detail-men-trousers.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -205,10 +205,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Drop-shoulder architectural silhouette knit from dense 280 GSM combed cotton with subtle tonal camel crest embroidery at the cuff.',
     care: 'Machine wash cold inside out. Do not tumble dry.',
-    images: ['/images/men-kurta-wine.jpg', '/images/detail-men-kurta-wine.jpg'],
+    images: ['./images/men-kurta-wine.jpg', './images/detail-men-kurta-wine.jpg'],
     colors: [
-      { name: 'Bordeaux', hex: '#531B24', image: '/images/men-kurta-wine.jpg', hoverImage: '/images/detail-men-kurta-wine.jpg' },
-      { name: 'Sand Cream', hex: '#E7D8C3', image: '/images/men-shirt-linen.jpg', hoverImage: '/images/men-kurta-sand.jpg' },
+      { name: 'Bordeaux', hex: '#531B24', image: './images/men-kurta-wine.jpg', hoverImage: './images/detail-men-kurta-wine.jpg' },
+      { name: 'Sand Cream', hex: '#E7D8C3', image: './images/men-shirt-linen.jpg', hoverImage: './images/men-kurta-sand.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -233,10 +233,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Hand-stamped in Jaipur using century-old teak blocks and natural madder wine dye, finished with hand-twisted fringe tassels.',
     care: 'Dry clean only. Keep away from direct perfume spray.',
-    images: ['/images/detail-heritage-blockprint.jpg', '/images/about-heritage.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg', './images/about-heritage.jpg'],
     colors: [
-      { name: 'Heritage Madder', hex: '#6A2931', image: '/images/detail-heritage-blockprint.jpg', hoverImage: '/images/about-heritage.jpg' },
-      { name: 'Natural Cream', hex: '#F3ECE2', image: '/images/about-heritage.jpg', hoverImage: '/images/detail-heritage-blockprint.jpg' },
+      { name: 'Heritage Madder', hex: '#6A2931', image: './images/detail-heritage-blockprint.jpg', hoverImage: './images/about-heritage.jpg' },
+      { name: 'Natural Cream', hex: '#F3ECE2', image: './images/about-heritage.jpg', hoverImage: './images/detail-heritage-blockprint.jpg' },
     ],
     sizes: ['M', 'L'],
   },
@@ -263,10 +263,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Sixteen kalis of luminous deep wine Chanderi silk adorned with delicate antique gold gota-patti and zari borders, complete with a whisper-sheer embroidered organza dupatta.',
     care: 'Specialist dry clean only. Wrap zari borders in butter paper when storing.',
-    images: ['/images/women-anarkali-wine.jpg', '/images/detail-women-anarkali.jpg', '/images/women-anarkali-sand.jpg'],
+    images: ['./images/women-anarkali-wine.jpg', './images/detail-women-anarkali.jpg', './images/women-anarkali-sand.jpg'],
     colors: [
-      { name: 'Deep Bordeaux', hex: '#531B24', image: '/images/women-anarkali-wine.jpg', hoverImage: '/images/detail-women-anarkali.jpg' },
-      { name: 'Champagne Sand', hex: '#E7D8C3', image: '/images/women-anarkali-sand.jpg', hoverImage: '/images/women-anarkali-wine.jpg' },
+      { name: 'Deep Bordeaux', hex: '#531B24', image: './images/women-anarkali-wine.jpg', hoverImage: './images/detail-women-anarkali.jpg' },
+      { name: 'Champagne Sand', hex: '#E7D8C3', image: './images/women-anarkali-sand.jpg', hoverImage: './images/women-anarkali-wine.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -291,10 +291,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Luminous warm sand tissue saree woven by master karigars, framed with a deep wine crimson zari selvedge and paired with an unstitched wine raw-silk blouse piece.',
     care: 'Dry clean only. Refold along alternate creases every 4 months.',
-    images: ['/images/women-saree-sand.jpg', '/images/detail-women-saree.jpg', '/images/hero-editorial.jpg'],
+    images: ['./images/women-saree-sand.jpg', './images/detail-women-saree.jpg', './images/hero-editorial.jpg'],
     colors: [
-      { name: 'Champagne & Wine', hex: '#E7D8C3', image: '/images/women-saree-sand.jpg', hoverImage: '/images/detail-women-saree.jpg' },
-      { name: 'Deep Bordeaux', hex: '#531B24', image: '/images/hero-editorial.jpg', hoverImage: '/images/detail-women-saree.jpg' },
+      { name: 'Champagne & Wine', hex: '#E7D8C3', image: './images/women-saree-sand.jpg', hoverImage: './images/detail-women-saree.jpg' },
+      { name: 'Deep Bordeaux', hex: '#531B24', image: './images/hero-editorial.jpg', hoverImage: './images/detail-women-saree.jpg' },
     ],
     sizes: ['S', 'M', 'L', 'XL'],
   },
@@ -319,10 +319,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Effortless V-notch split-collar tunic paired with fluid high-rise wide-leg trousers. Softly stone-washed taupe linen that breathes through every Indian season.',
     care: 'Gentle cold wash. Dry flat in shade.',
-    images: ['/images/women-coord-sand.jpg', '/images/detail-women-coord.jpg'],
+    images: ['./images/women-coord-sand.jpg', './images/detail-women-coord.jpg'],
     colors: [
-      { name: 'Taupe Sand', hex: '#C6B7A2', image: '/images/women-coord-sand.jpg', hoverImage: '/images/detail-women-coord.jpg' },
-      { name: 'Cream Ivory', hex: '#F3ECE2', image: '/images/women-anarkali-sand.jpg', hoverImage: '/images/detail-women-coord.jpg' },
+      { name: 'Taupe Sand', hex: '#C6B7A2', image: './images/women-coord-sand.jpg', hoverImage: './images/detail-women-coord.jpg' },
+      { name: 'Cream Ivory', hex: '#F3ECE2', image: './images/women-anarkali-sand.jpg', hoverImage: './images/detail-women-coord.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -347,10 +347,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Tailored structured lapel blazer in jewel-deep wine velvet richly hand-embroidered with paisley zardozi and antique dabka florals along collar, cuffs, and scalloped hem.',
     care: 'Dry clean only. Steam lightly without pressing pile.',
-    images: ['/images/women-jacket-wine.jpg', '/images/detail-women-jacket.jpg', '/images/detail-women-trousers.jpg'],
+    images: ['./images/women-jacket-wine.jpg', './images/detail-women-jacket.jpg', './images/detail-women-trousers.jpg'],
     colors: [
-      { name: 'Wine Velvet', hex: '#6A2931', image: '/images/women-jacket-wine.jpg', hoverImage: '/images/detail-women-jacket.jpg' },
-      { name: 'Deep Bordeaux', hex: '#531B24', image: '/images/women-kurta-wine.jpg', hoverImage: '/images/detail-women-jacket.jpg' },
+      { name: 'Wine Velvet', hex: '#6A2931', image: './images/women-jacket-wine.jpg', hoverImage: './images/detail-women-jacket.jpg' },
+      { name: 'Deep Bordeaux', hex: '#531B24', image: './images/women-kurta-wine.jpg', hoverImage: './images/detail-women-jacket.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
   },
@@ -375,10 +375,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Minimal royal silhouette with refined neckline gota border and tapered ankle trousers dyed in our house signature Bordeaux tone.',
     care: 'Dry clean recommended.',
-    images: ['/images/women-kurta-wine.jpg', '/images/detail-women-anarkali.jpg'],
+    images: ['./images/women-kurta-wine.jpg', './images/detail-women-anarkali.jpg'],
     colors: [
-      { name: 'Bordeaux Wine', hex: '#531B24', image: '/images/women-kurta-wine.jpg', hoverImage: '/images/detail-women-anarkali.jpg' },
-      { name: 'Sand Cream', hex: '#E7D8C3', image: '/images/women-coord-sand.jpg', hoverImage: '/images/detail-women-coord.jpg' },
+      { name: 'Bordeaux Wine', hex: '#531B24', image: './images/women-kurta-wine.jpg', hoverImage: './images/detail-women-anarkali.jpg' },
+      { name: 'Sand Cream', hex: '#E7D8C3', image: './images/women-coord-sand.jpg', hoverImage: './images/detail-women-coord.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -403,10 +403,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Sunlit cream organza silhouette detailed with micro gold butis, airy full sleeves, and a wine-crimson hand-beaded dupatta drape option.',
     care: 'Dry clean only.',
-    images: ['/images/women-anarkali-sand.jpg', '/images/detail-women-saree.jpg'],
+    images: ['./images/women-anarkali-sand.jpg', './images/detail-women-saree.jpg'],
     colors: [
-      { name: 'Ivory Sandstone', hex: '#EFE3D1', image: '/images/women-anarkali-sand.jpg', hoverImage: '/images/detail-women-saree.jpg' },
-      { name: 'Wine Crimson', hex: '#6A2931', image: '/images/women-anarkali-wine.jpg', hoverImage: '/images/detail-women-anarkali.jpg' },
+      { name: 'Ivory Sandstone', hex: '#EFE3D1', image: './images/women-anarkali-sand.jpg', hoverImage: './images/detail-women-saree.jpg' },
+      { name: 'Wine Crimson', hex: '#6A2931', image: './images/women-anarkali-wine.jpg', hoverImage: './images/detail-women-anarkali.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL'],
   },
@@ -431,10 +431,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Liquid-drape palazzo trousers in warm pearl ivory with concealed side zip, crisp front crease, and breathable pure cotton lining.',
     care: 'Dry clean only.',
-    images: ['/images/detail-women-trousers.jpg', '/images/women-jacket-wine.jpg'],
+    images: ['./images/detail-women-trousers.jpg', './images/women-jacket-wine.jpg'],
     colors: [
-      { name: 'Pearl Ivory', hex: '#F3ECE2', image: '/images/detail-women-trousers.jpg', hoverImage: '/images/women-jacket-wine.jpg' },
-      { name: 'Taupe Sand', hex: '#C6B7A2', image: '/images/women-coord-sand.jpg', hoverImage: '/images/detail-women-trousers.jpg' },
+      { name: 'Pearl Ivory', hex: '#F3ECE2', image: './images/detail-women-trousers.jpg', hoverImage: './images/women-jacket-wine.jpg' },
+      { name: 'Taupe Sand', hex: '#C6B7A2', image: './images/women-coord-sand.jpg', hoverImage: './images/detail-women-trousers.jpg' },
     ],
     sizes: ['XS', 'S', 'M', 'L', 'XL', 'XXL'],
   },
@@ -459,10 +459,10 @@ export const INITIAL_PRODUCTS = [
     description:
       'Full 2.5m drape featuring traditional paisley Jaipuri wood-block borders in crimson and sand with antique zari edge.',
     care: 'Dry clean recommended.',
-    images: ['/images/detail-heritage-blockprint.jpg', '/images/about-heritage.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg', './images/about-heritage.jpg'],
     colors: [
-      { name: 'Madder Crimson', hex: '#6A2931', image: '/images/detail-heritage-blockprint.jpg', hoverImage: '/images/about-heritage.jpg' },
-      { name: 'Warm Sand', hex: '#E7D8C3', image: '/images/detail-women-saree.jpg', hoverImage: '/images/detail-heritage-blockprint.jpg' },
+      { name: 'Madder Crimson', hex: '#6A2931', image: './images/detail-heritage-blockprint.jpg', hoverImage: './images/about-heritage.jpg' },
+      { name: 'Warm Sand', hex: '#E7D8C3', image: './images/detail-women-saree.jpg', hoverImage: './images/detail-heritage-blockprint.jpg' },
     ],
     sizes: ['M', 'L'],
   },
@@ -492,7 +492,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Breathable combed cotton ivory kurta paired with a softly lined Bordeaux Nehru vest adorned with smooth wooden buttons crafted for all-day festive play.',
     care: 'Gentle machine wash cold. Safe azo-free natural dyes.',
-    images: ['/images/detail-heritage-blockprint.jpg', '/images/about-heritage.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg', './images/about-heritage.jpg'],
     colors: [
       { name: 'Bordeaux & Cream', hex: '#531B24' },
       { name: 'Sand & Wine', hex: '#C6B7A2' },
@@ -523,7 +523,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Sunny camp-collar button shirt and elastic-waist drawstring shorts stamped with tiny heritage camel and lotus motifs.',
     care: 'Machine wash warm with mild detergent.',
-    images: ['/images/about-heritage.jpg', '/images/detail-heritage-blockprint.jpg'],
+    images: ['./images/about-heritage.jpg', './images/detail-heritage-blockprint.jpg'],
     colors: [
       { name: 'Warm Sand', hex: '#C6B7A2' },
       { name: 'Crimson Trim', hex: '#6A2931' },
@@ -554,7 +554,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Play-proof jersey tee featuring our signature tiny red embroidered camel icon on the chest and buttery tagless neckline.',
     care: 'Machine wash cold. Tumble dry low.',
-    images: ['/images/detail-heritage-blockprint.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg'],
     colors: [
       { name: 'Wine Crimson', hex: '#6A2931' },
       { name: 'Cream Ivory', hex: '#E7D8C3' },
@@ -585,7 +585,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Cozy lightweight Rajasthani kantha-quilted reversible jacket designed for crisp Jaipur evenings and effortless layering.',
     care: 'Gentle cold wash. Line dry.',
-    images: ['/images/about-heritage.jpg'],
+    images: ['./images/about-heritage.jpg'],
     colors: [
       { name: 'Deep Bordeaux', hex: '#531B24' },
       { name: 'Sand Taupe', hex: '#C6B7A2' },
@@ -618,7 +618,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Twirl-friendly flared skirt with soft cotton tassels and pure mulmul inner lining so little ones stay breezy from ceremony to dance floor.',
     care: 'Gentle hand wash or delicate cold machine cycle.',
-    images: ['/images/detail-heritage-blockprint.jpg', '/images/about-heritage.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg', './images/about-heritage.jpg'],
     colors: [
       { name: 'Wine & Ivory', hex: '#531B24' },
       { name: 'Sand Gold', hex: '#E7D8C3' },
@@ -649,7 +649,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Airy flared cotton kurta with delicate scalloped trim paired with cloud-soft wide sharara pants.',
     care: 'Cold gentle wash. Dry in shade.',
-    images: ['/images/about-heritage.jpg'],
+    images: ['./images/about-heritage.jpg'],
     colors: [
       { name: 'Wine Crimson', hex: '#6A2931' },
       { name: 'Warm Cream', hex: '#E7D8C3' },
@@ -680,7 +680,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Soft gathered cotton blouse with subtle red camel-and-lotus neckline stitchwork and easy back coconut buttons.',
     care: 'Machine wash cold.',
-    images: ['/images/detail-heritage-blockprint.jpg'],
+    images: ['./images/detail-heritage-blockprint.jpg'],
     colors: [
       { name: 'Warm Sand', hex: '#E7D8C3' },
       { name: 'Bordeaux', hex: '#531B24' },
@@ -711,7 +711,7 @@ export const INITIAL_PRODUCTS = [
     description:
       'Everyday wide-leg pure cotton culottes with deep treasure pockets and pinch-free covered waistband.',
     care: 'Machine wash cold.',
-    images: ['/images/about-heritage.jpg'],
+    images: ['./images/about-heritage.jpg'],
     colors: [
       { name: 'Taupe Sand', hex: '#C6B7A2' },
       { name: 'Deep Bordeaux', hex: '#531B24' },
@@ -805,7 +805,7 @@ export const SAMPLE_REVIEWS = [
     verified: true,
     title: 'True heirloom drape & immaculate stitching',
     body: 'The deep Bordeaux shade is even richer in natural daylight. My custom sleeve adjustment (-2cm) arrived spotless and required zero local alterations.',
-    photo: '/images/detail-women-anarkali.jpg',
+    photo: './images/detail-women-anarkali.jpg',
   },
   {
     id: 'r2',
@@ -816,7 +816,7 @@ export const SAMPLE_REVIEWS = [
     verified: true,
     title: 'Bespoke Lab monogram felt truly personal',
     body: 'Wore the Bandhgala for a sangeet evening — the antique brass buttons and raw silk texture got endless compliments. Packaging in breathable muslin felt thoughtful.',
-    photo: '/images/detail-men-bandhgala.jpg',
+    photo: './images/detail-men-bandhgala.jpg',
   },
   {
     id: 'r3',
@@ -827,7 +827,7 @@ export const SAMPLE_REVIEWS = [
     verified: true,
     title: 'Light, breathable & fast delivery',
     body: 'Reached Delhi in 3 days. Fabric weight is spot-on for day functions and the size guide matched accurately.',
-    photo: '/images/detail-women-coord.jpg',
+    photo: './images/detail-women-coord.jpg',
   },
 ];
 

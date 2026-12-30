@@ -75,7 +75,7 @@ const ImageField = ({ label, value, onChange, compact = false }) => {
           className="input-pill"
           style={{ flex: 1, minHeight: compact ? 38 : 44, fontSize: '0.82rem' }}
           value={value ?? ''}
-          placeholder="/images/... or https://..."
+          placeholder="./images/... or https://..."
           onChange={(e) => onChange(e.target.value)}
         />
         <label
@@ -334,7 +334,7 @@ export const NavCategoriesTab = () => {
                   id: `sh-${Date.now()}`,
                   label: newShapeLabel.trim(),
                   subtitle: newShapeSub.trim() || 'Curated Edit',
-                  image: '/images/men-kurta-wine.jpg',
+                  image: './images/men-kurta-wine.jpg',
                   route: '/menswear',
                   visible: true,
                 },
@@ -611,7 +611,7 @@ export const AboutBuilderTab = () => {
       <div className="admin-card">
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
           <h3 style={{ fontSize: '1.2rem' }}>Store Gallery Images ({ab.gallery.length})</h3>
-          <button type="button" className="btn btn-primary btn-sm" onClick={() => setAbout({ gallery: [...ab.gallery, { id: `g-${Date.now()}`, image: '/images/hero-editorial.jpg', caption: 'New atelier highlight' }] })}>
+          <button type="button" className="btn btn-primary btn-sm" onClick={() => setAbout({ gallery: [...ab.gallery, { id: `g-${Date.now()}`, image: './images/hero-editorial.jpg', caption: 'New atelier highlight' }] })}>
             <Plus size={14} /> Add Photo
           </button>
         </div>
@@ -639,7 +639,7 @@ export const AboutBuilderTab = () => {
               setAbout({
                 customBlocks: [
                   ...(ab.customBlocks || []),
-                  { id: `cb-${Date.now()}`, title: 'New Story Spotlight', body: 'Add your custom story, press mention, or bridal appointment details here.', image: '/images/women-banner.jpg', visible: true },
+                  { id: `cb-${Date.now()}`, title: 'New Story Spotlight', body: 'Add your custom story, press mention, or bridal appointment details here.', image: './images/women-banner.jpg', visible: true },
                 ],
               })
             }

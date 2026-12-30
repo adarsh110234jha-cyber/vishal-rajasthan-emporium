@@ -117,7 +117,7 @@ export const CollectionPage = ({ gender = 'men' }) => {
             </div>
             <div className="collection-hero-img">
               <img
-                src={isMen ? ct.menBanner || '/images/men-banner.jpg' : ct.womenBanner || '/images/women-banner.jpg'}
+                src={isMen ? ct.menBanner || './images/men-banner.jpg' : ct.womenBanner || './images/women-banner.jpg'}
                 alt={isMen ? ct.menHeading : ct.womenHeading}
               />
             </div>

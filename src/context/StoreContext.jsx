@@ -10,7 +10,7 @@ import { DEFAULT_SITE_CONFIG, mergeSiteConfig } from '../data/defaultSiteConfig'
 
 const StoreContext = createContext(null);
 
-const STORAGE_KEY = 'vre_store_state_v3';
+const STORAGE_KEY = 'vre_store_state_v4';
 
 const hexToRgb = (hex) => {
   if (!hex || typeof hex !== 'string') return '83, 27, 36';

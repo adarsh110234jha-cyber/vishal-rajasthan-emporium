@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { StoreProvider } from './context/StoreContext';
 import {
   AnnouncementBar,
@@ -43,7 +43,7 @@ const ScrollManager = () => {
 
 export function App() {
   return (
-    <BrowserRouter>
+    <HashRouter>
       <StoreProvider>
         <ScrollManager />
         <AnnouncementBar />
@@ -75,7 +75,7 @@ export function App() {
         <SizeGuideModal />
         <ToastStack />
       </StoreProvider>
-    </BrowserRouter>
+    </HashRouter>
   );
 }
 

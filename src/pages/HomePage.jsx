@@ -129,7 +129,7 @@ export const HomePage = () => {
 
                   <div className="hero-visual-wrap">
                     <div className="hero-arch-frame">
-                      <img src={ht.heroImage || '/images/hero-editorial.jpg'} alt={siteConfig.store.fullName} />
+                      <img src={ht.heroImage || './images/hero-editorial.jpg'} alt={siteConfig.store.fullName} />
 
                       {hotspots.map((h) => (
                         <button
@@ -206,7 +206,7 @@ export const HomePage = () => {
                     onClick={() => navigate(shape.route || '/menswear')}
                   >
                     <span className="shape-pill-thumb">
-                      <img src={shape.image || '/images/men-bandhgala-wine.jpg'} alt={shape.label} />
+                      <img src={shape.image || './images/men-bandhgala-wine.jpg'} alt={shape.label} />
                     </span>
                     <span>
                       <span className="shape-pill-title">{shape.label}</span>
@@ -337,7 +337,7 @@ export const HomePage = () => {
                 }}
               >
                 <div style={{ borderRadius: 'var(--radius-lg)', overflow: 'hidden', aspectRatio: '4/3' }}>
-                  <img src={ht.heritageImage || '/images/about-heritage.jpg'} alt={ht.heritageHeading} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
+                  <img src={ht.heritageImage || './images/about-heritage.jpg'} alt={ht.heritageHeading} style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
                 </div>
                 <div>
                   <span className="eyebrow">{ht.heritageEyebrow}</span>
@@ -375,7 +375,7 @@ export const HomePage = () => {
             <button type="button" className="floating-stl-close" onClick={() => setStlExpanded(false)} aria-label="Collapse Shop the Look">
               <X size={14} />
             </button>
-            <img src={ht.heroImage || '/images/hero-editorial.jpg'} alt="Royal Duo Lookbook" className="floating-stl-thumb" />
+            <img src={ht.heroImage || './images/hero-editorial.jpg'} alt="Royal Duo Lookbook" className="floating-stl-thumb" />
             <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontSize: '0.66rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--logo-red)' }}>
                 {ht.shopTheLookEyebrow}
@@ -398,7 +398,7 @@ export const HomePage = () => {
             onClick={() => setStlExpanded(true)}
             aria-label="Open Shop the Look"
           >
-            <img src={ht.heroImage || '/images/hero-editorial.jpg'} alt="" />
+            <img src={ht.heroImage || './images/hero-editorial.jpg'} alt="" />
             <span>
               <strong>{ht.shopTheLookEyebrow}</strong> • {formatINR(featuredBandhgala.price + featuredSaree.price)}
             </span>

@@ -237,7 +237,7 @@ export const ProductDetailModal = () => {
   const chosenSize = size && activeProduct.sizes.includes(size) ? size : activeProduct.sizes[1] || activeProduct.sizes[0];
   const chosenColor = activeProduct.colors?.[colorIdx] || activeProduct.colors?.[0];
   const isSaved = wishlist.includes(activeProduct.id);
-  const gallery = activeProduct.images?.length ? activeProduct.images : ['/images/hero-editorial.jpg'];
+  const gallery = activeProduct.images?.length ? activeProduct.images : ['./images/hero-editorial.jpg'];
   const activeSrc = gallery[imgIdx] || gallery[0];
 
   const extra = customOn

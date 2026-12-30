@@ -5,10 +5,10 @@ export const CamelEmblem = ({ variant = 'red', size = 36, className = '', alt })
   const { siteConfig } = useStore();
   const src =
     variant === 'cream'
-      ? siteConfig?.branding?.logoCreamUrl || '/images/camel-logo-cream.png'
+      ? siteConfig?.branding?.logoCreamUrl || './images/camel-logo-cream.png'
       : variant === 'wine'
-      ? '/images/camel-logo-wine.png'
-      : siteConfig?.branding?.logoRedUrl || '/images/camel-logo-red.png';
+      ? './images/camel-logo-wine.png'
+      : siteConfig?.branding?.logoRedUrl || './images/camel-logo-red.png';
 
   return (
     <img
@@ -26,7 +26,7 @@ export const CamelSpinner = ({ label = 'Tailoring your view…' }) => {
   return (
     <div className="camel-spinner-wrap" role="status" aria-live="polite">
       <div className="camel-spinner-ring">
-        <img src={siteConfig?.branding?.logoRedUrl || '/images/camel-logo-red.png'} alt="Loading" />
+        <img src={siteConfig?.branding?.logoRedUrl || './images/camel-logo-red.png'} alt="Loading" />
       </div>
       {label && <span style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)', fontWeight: 500 }}>{label}</span>}
     </div>
