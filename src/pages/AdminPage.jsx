@@ -26,8 +26,9 @@ export const AdminPage = () => {
   } = useStore();
 
   const [tab, setTab] = useState('overview');
-  const [email, setEmail] = useState('admin@vishalrajasthan.in');
-  const [password, setPassword] = useState('royal2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
   const [orderFilter, setOrderFilter] = useState('All');
 
   // New Product form state
@@ -59,29 +60,64 @@ export const AdminPage = () => {
           <div className="brand-emblem-circle" style={{ width: 68, height: 68, margin: '0 auto 16px' }}>
             <CamelEmblem variant="red" size={50} />
           </div>
-          <span className="eyebrow" style={{ justifyContent: 'center' }}>Protected Workspace</span>
+          <span className="eyebrow" style={{ justifyContent: 'center' }}>Private Access</span>
           <h1 style={{ fontSize: '1.9rem', margin: '10px 0 8px' }}>{siteConfig.store.name} Studio</h1>
           <p style={{ fontSize: '0.88rem', color: 'var(--ink-secondary)', marginBottom: 24 }}>
-            Demo login pre-filled. Manage inventory, orders, and edit literally every word, address, category, About block, and color live without touching code.
+            Authorized store administrators only. Sign in to manage inventory, orders, and site content.
           </p>
 
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              setAdminLoggedIn(true);
+              if (
+                email.trim().toLowerCase() === 'admin@vishalrajasthan.in' &&
+                password === 'royal2026'
+              ) {
+                setLoginError('');
+                setAdminLoggedIn(true);
+              } else {
+                setLoginError('Invalid email or password.');
+              }
             }}
             style={{ display: 'flex', flexDirection: 'column', gap: 14, textAlign: 'left' }}
           >
             <div>
               <label className="field-label">Admin Email</label>
-              <input className="input-pill" value={email} onChange={(e) => setEmail(e.target.value)} />
+              <input
+                className="input-pill"
+                type="email"
+                required
+                autoComplete="username"
+                placeholder="Enter admin email"
+                value={email}
+                onChange={(e) => {
+                  setEmail(e.target.value);
+                  if (loginError) setLoginError('');
+                }}
+              />
             </div>
             <div>
               <label className="field-label">Password</label>
-              <input className="input-pill" type="password" value={password} onChange={(e) => setPassword(e.target.value)} />
+              <input
+                className="input-pill"
+                type="password"
+                required
+                autoComplete="current-password"
+                placeholder="Enter password"
+                value={password}
+                onChange={(e) => {
+                  setPassword(e.target.value);
+                  if (loginError) setLoginError('');
+                }}
+              />
             </div>
+            {loginError && (
+              <p role="alert" style={{ fontSize: '0.82rem', color: 'var(--danger-crimson)', fontWeight: 600 }}>
+                {loginError}
+              </p>
+            )}
             <button type="submit" className="btn btn-primary btn-lg" style={{ marginTop: 8 }}>
-              <Lock size={16} /> Enter Admin & Site Builder
+              <Lock size={16} /> Sign In to Studio
             </button>
           </form>
         </div>

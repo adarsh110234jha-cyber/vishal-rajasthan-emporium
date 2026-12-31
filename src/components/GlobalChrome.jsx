@@ -213,12 +213,6 @@ export const Header = () => {
                   </Link>
                 );
               })}
-              <Link to="/admin" className="mobile-nav-link" style={{ border: '1px dashed var(--border-strong)', marginTop: 8 }}>
-                <span style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <Lock size={15} /> Admin Studio
-                </span>
-                <ChevronRight size={17} />
-              </Link>
             </div>
 
             <div style={{ marginTop: 'auto', padding: 16, borderRadius: 20, background: 'var(--sand-divider)' }}>
@@ -467,20 +461,10 @@ export const AccountModal = () => {
           </button>
         </form>
 
-        <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ marginTop: 22, paddingTop: 18, borderTop: '1px solid var(--border-subtle)', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
           <span style={{ fontSize: '0.82rem', color: 'var(--ink-secondary)' }}>
-            Recent orders in demo: <strong>{orders.length}</strong>
+            Recent orders in this session: <strong>{orders.length}</strong>
           </span>
-          <button
-            type="button"
-            className="btn btn-outline btn-sm"
-            onClick={() => {
-              setAccountOpen(false);
-              navigate('/admin');
-            }}
-          >
-            <Lock size={13} /> Open Admin & Site Builder
-          </button>
         </div>
       </div>
     </div>
@@ -599,7 +583,6 @@ export const Footer = () => {
               <li><Link to="/about">About Our Heritage</Link></li>
               <li><Link to="/legal">Terms & Conditions</Link></li>
               <li><Link to="/legal?tab=shipping">Shipping & Exchanges</Link></li>
-              <li><Link to="/admin">Admin & Site Builder</Link></li>
             </ul>
           </div>
 
