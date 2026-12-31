@@ -326,7 +326,7 @@ export const HomePage = () => {
               <div
                 style={{
                   display: 'grid',
-                  gridTemplateColumns: 'repeat(auto-fit, minmax(290px, 1fr))',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(min(290px, 100%), 1fr))',
                   gap: 'clamp(24px, 4vw, 52px)',
                   alignItems: 'center',
                   background: 'var(--surface-pure)',

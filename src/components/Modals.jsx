@@ -64,7 +64,7 @@ export const CustomizationControls = ({ value, onChange }) => {
         </div>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 14 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(150px, 1fr))', gap: 14 }}>
         <div className="option-group">
           <div className="option-label"><span>Sleeve Length</span></div>
           <div className="option-pills">
