@@ -25,6 +25,7 @@ import KidsPage from './pages/KidsPage';
 import AboutPage from './pages/AboutPage';
 import LegalPage from './pages/LegalPage';
 import AdminPage from './pages/AdminPage';
+import WelcomeSplash from './components/WelcomeSplash';
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
@@ -49,6 +50,7 @@ export function App() {
   return (
     <HashRouter>
       <StoreProvider>
+        <WelcomeSplash />
         <ScrollManager />
         <AnnouncementBar />
         <Header />
