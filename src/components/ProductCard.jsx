@@ -5,7 +5,13 @@ import { formatINR } from '../data/catalog';
 import { getVariant, getColorStock, getTotalStock, getStockStatus, getEffectivePrice } from '../utils/variantUtils';
 import KidsGarmentArt from './KidsGarmentArt';
 
-export const ProductCard = ({ product }) => {
+// Avoid downloading & decoding duplicate hover images on touch phones
+const canHoverDevice =
+  typeof window !== 'undefined' && window.matchMedia
+    ? window.matchMedia('(hover: hover) and (pointer: fine)').matches
+    : true;
+
+export const ProductCard = React.memo(({ product }) => {
   const { wishlist, toggleWishlist, addToCart, setActiveProduct, setCustomizeProduct } = useStore();
   const [selectedColorIdx, setSelectedColorIdx] = useState(0);
 
@@ -57,16 +63,18 @@ export const ProductCard = ({ product }) => {
                 title={product.name}
               />
             </div>
-            <div className="product-img product-img-hover">
-              <KidsGarmentArt
-                art={{
-                  ...product.kidsArt,
-                  primary: currentColor?.hex || product.kidsArt.primary,
-                }}
-                title={product.name}
-                isHover
-              />
-            </div>
+            {canHoverDevice && (
+              <div className="product-img product-img-hover">
+                <KidsGarmentArt
+                  art={{
+                    ...product.kidsArt,
+                    primary: currentColor?.hex || product.kidsArt.primary,
+                  }}
+                  title={product.name}
+                  isHover
+                />
+              </div>
+            )}
           </>
         ) : (
           <>
@@ -78,13 +86,15 @@ export const ProductCard = ({ product }) => {
               decoding="async"
               style={isAllOut ? { filter: 'grayscale(35%) opacity(0.75)' } : undefined}
             />
-            <img
-              src={hoverImg}
-              alt={`${product.name} alternate view`}
-              className="product-img product-img-hover"
-              loading="lazy"
-              decoding="async"
-            />
+            {canHoverDevice && (
+              <img
+                src={hoverImg}
+                alt={`${product.name} alternate view`}
+                className="product-img product-img-hover"
+                loading="lazy"
+                decoding="async"
+              />
+            )}
           </>
         )}
 
@@ -238,6 +248,6 @@ export const ProductCard = ({ product }) => {
       </div>
     </article>
   );
-};
+});
 
 export default ProductCard;

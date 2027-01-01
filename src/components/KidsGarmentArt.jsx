@@ -43,8 +43,8 @@ export const KidsGarmentArt = ({ art, title = 'Kids Garment', isHover = false })
         />
       </svg>
 
-      {/* Main Garment Silhouette */}
-      <svg viewBox="0 0 220 260" style={{ width: '82%', height: 'auto', filter: 'drop-shadow(0 14px 20px rgba(83,27,36,0.14))' }}>
+      {/* Main Garment Silhouette (zero-cost shadow instead of heavy SVG filter) */}
+      <svg viewBox="0 0 220 260" style={{ width: '82%', height: 'auto', position: 'relative', zIndex: 1 }}>
         {silhouette === 'boy-kurta-vest' && (
           <g>
             {/* Inner Cream Kurta */}
@@ -171,6 +171,17 @@ export const KidsGarmentArt = ({ art, title = 'Kids Garment', isHover = false })
       </svg>
 
       {/* Bottom boutique fabric swatch strip */}
+      <div
+        aria-hidden="true"
+        style={{
+          width: '62%',
+          height: 14,
+          marginTop: -10,
+          marginBottom: 4,
+          borderRadius: '50%',
+          background: 'radial-gradient(ellipse at center, rgba(83,27,36,0.16) 0%, rgba(83,27,36,0) 72%)',
+        }}
+      />
       <div
         style={{
           marginTop: 6,

@@ -21,9 +21,22 @@ export const HomePage = () => {
 
   // Show compact Shop the Look pill only after scrolling past hero
   useEffect(() => {
-    const onScroll = () => setStlVisible(window.scrollY > 560);
+    let ticking = false;
+    let last = window.scrollY > 560;
+    setStlVisible(last);
+    const onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const next = window.scrollY > 560;
+        if (next !== last) {
+          last = next;
+          setStlVisible(next);
+        }
+        ticking = false;
+      });
+    };
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
@@ -129,7 +142,12 @@ export const HomePage = () => {
 
                   <div className="hero-visual-wrap">
                     <div className="hero-arch-frame">
-                      <img src={ht.heroImage || './images/hero-editorial.jpg'} alt={siteConfig.store.fullName} />
+                      <img
+                        src={ht.heroImage || './images/hero-editorial.jpg'}
+                        alt={siteConfig.store.fullName}
+                        fetchPriority="high"
+                        decoding="async"
+                      />
 
                       {hotspots.map((h) => (
                         <button
@@ -150,7 +168,7 @@ export const HomePage = () => {
                           h.product && (
                             <div key={`card-${h.id}`} className="hotspot-card" style={h.cardPos}>
                               <div className="hotspot-card-row">
-                                <img src={h.product.images[0]} alt={h.product.name} />
+                                <img src={h.product.images[0]} alt={h.product.name} loading="lazy" decoding="async" />
                                 <div style={{ flex: 1, minWidth: 0 }}>
                                   <div style={{ fontSize: '0.66rem', fontWeight: 700, textTransform: 'uppercase', color: 'var(--logo-red)', letterSpacing: '0.08em' }}>
                                     {h.label}
@@ -206,7 +224,7 @@ export const HomePage = () => {
                     onClick={() => navigate(shape.route || '/menswear')}
                   >
                     <span className="shape-pill-thumb">
-                      <img src={shape.image || './images/men-bandhgala-wine.jpg'} alt={shape.label} />
+                      <img src={shape.image || './images/men-bandhgala-wine.jpg'} alt={shape.label} loading="lazy" decoding="async" />
                     </span>
                     <span>
                       <span className="shape-pill-title">{shape.label}</span>
