@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import {
-  X, Star, Ruler, Scissors, ChevronDown, ChevronUp, Heart, CheckCircle2, Sparkles
+  X, Star, Ruler, Scissors, ChevronDown, ChevronUp, Heart, CheckCircle2
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatINR, SAMPLE_REVIEWS } from '../data/catalog';
@@ -224,15 +224,6 @@ export const ProductDetailModal = () => {
   const [zoomOrigin, setZoomOrigin] = useState('center center');
   const [zoomed, setZoomed] = useState(false);
   const [openAcc, setOpenAcc] = useState('fabric');
-  const [customOn, setCustomOn] = useState(false);
-  const [customCfg, setCustomCfg] = useState({
-    fit: 'Custom Tailored',
-    monogramEnabled: false,
-    monogramText: '',
-    sleeve: 'Standard',
-    hem: 'Standard',
-    fabric: 'Chanderi Silk',
-  });
 
   if (!activeProduct) return null;
 
@@ -255,10 +246,6 @@ export const ProductDetailModal = () => {
     (chosenColor?.image && imgIdx === 0 ? chosenColor.image : null) ||
     gallery[imgIdx] ||
     gallery[0];
-
-  const extra = customOn
-    ? (customCfg.fit === 'Custom Tailored' ? 450 : 0) + (customCfg.monogramEnabled && customCfg.monogramText ? 350 : 0)
-    : 0;
 
   return (
     <div className="modal-backdrop" onClick={() => setActiveProduct(null)}>
@@ -358,7 +345,7 @@ export const ProductDetailModal = () => {
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 16 }}>
               <span style={{ fontSize: '1.55rem', fontWeight: 700, color: 'var(--primary-dark)' }}>
-                {formatINR(unitPrice + extra)}
+                {formatINR(unitPrice)}
               </span>
               {liveProduct.comparePrice && liveProduct.comparePrice > unitPrice && (
                 <span style={{ fontSize: '1rem', color: 'var(--ink-muted)', textDecoration: 'line-through' }}>
@@ -465,25 +452,6 @@ export const ProductDetailModal = () => {
               </div>
             )}
 
-            {/* Customize This Garment toggle */}
-            <div style={{ margin: '18px 0', padding: 16, borderRadius: 20, background: 'var(--bg-cream)', border: '1px solid var(--border-subtle)' }}>
-              <button
-                type="button"
-                style={{ width: '100%', display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontWeight: 700, fontSize: '0.88rem', color: 'var(--primary-dark)' }}
-                onClick={() => setCustomOn((v) => !v)}
-              >
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: 8 }}>
-                  <Sparkles size={16} color="var(--logo-red)" /> Customize This Garment (Fit / Monogram)
-                </span>
-                <span>{customOn ? 'Hide' : 'Enable'}</span>
-              </button>
-              {customOn && (
-                <div style={{ marginTop: 14 }}>
-                  <CustomizationControls value={customCfg} onChange={setCustomCfg} />
-                </div>
-              )}
-            </div>
-
             {/* CTA Buttons (Disabled if selected Color + Size is Out of Stock) */}
             <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
               <button
@@ -500,14 +468,13 @@ export const ProductDetailModal = () => {
                     size: chosenSize,
                     color: chosenColor,
                     qty: safeQty,
-                    custom: customOn ? customCfg : null,
                   });
                   if (ok) setActiveProduct(null);
                 }}
               >
                 {isOutOfStock
                   ? 'Out of Stock'
-                  : `Add to Bag • ${formatINR((unitPrice + extra) * safeQty)}`}
+                  : `Add to Bag • ${formatINR(unitPrice * safeQty)}`}
               </button>
               <button
                 type="button"
@@ -580,7 +547,7 @@ export const ProductDetailModal = () => {
               {chosenColor?.name} • {chosenSize}
             </div>
             <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary-dark)' }}>
-              {formatINR((unitPrice + extra) * safeQty)}
+              {formatINR(unitPrice * safeQty)}
             </div>
           </div>
           <button
@@ -593,7 +560,6 @@ export const ProductDetailModal = () => {
                 size: chosenSize,
                 color: chosenColor,
                 qty: safeQty,
-                custom: customOn ? customCfg : null,
               });
               if (ok) setActiveProduct(null);
             }}
