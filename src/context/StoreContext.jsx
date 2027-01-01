@@ -7,10 +7,17 @@ import {
   FREE_SHIPPING_THRESHOLD,
 } from '../data/catalog';
 import { DEFAULT_SITE_CONFIG, mergeSiteConfig } from '../data/defaultSiteConfig';
+import {
+  hydrateProductVariants,
+  getVariant,
+  getEffectivePrice,
+  getTotalStock,
+  getLowStockVariants,
+} from '../utils/variantUtils';
 
 const StoreContext = createContext(null);
 
-const STORAGE_KEY = 'vre_store_state_v4';
+const STORAGE_KEY = 'vre_store_state_v5';
 
 const hexToRgb = (hex) => {
   if (!hex || typeof hex !== 'string') return '83, 27, 36';
@@ -29,6 +36,7 @@ const safeLoad = (fallback) => {
     return {
       ...fallback,
       ...parsed,
+      products: (parsed.products || fallback.products).map(hydrateProductVariants),
       siteConfig: mergeSiteConfig(DEFAULT_SITE_CONFIG, parsed.siteConfig),
     };
   } catch {
@@ -38,7 +46,7 @@ const safeLoad = (fallback) => {
 
 export const StoreProvider = ({ children }) => {
   const defaults = {
-    products: INITIAL_PRODUCTS,
+    products: INITIAL_PRODUCTS.map(hydrateProductVariants),
     orders: INITIAL_ORDERS,
     promos: INITIAL_PROMOS,
     inquiries: INITIAL_INQUIRIES,
@@ -242,33 +250,62 @@ export const StoreProvider = ({ children }) => {
     [showToast]
   );
 
-  // ── CART, WISHLIST, CHECKOUT & ADMIN CRUD ──────────────────────────────────
+  // ── CART, WISHLIST, CHECKOUT & ADMIN CRUD (Variant Stock Enforced) ─────────
   const addToCart = useCallback(
     (product, { size, color, qty = 1, custom = null } = {}) => {
-      const chosenSize = size || product.sizes?.[1] || product.sizes?.[0] || 'M';
-      const chosenColor = color || product.colors?.[0] || { name: 'Signature', hex: '#531B24' };
+      const liveProd = state.products.find((p) => p.id === product.id) || product;
+      const chosenSize = size || liveProd.sizes?.[1] || liveProd.sizes?.[0] || 'M';
+      const chosenColor = color || liveProd.colors?.[0] || { name: 'Signature', hex: '#531B24' };
+      const variant = getVariant(liveProd, chosenColor.name, chosenSize);
+      const maxStock = variant ? Math.max(0, Number(variant.stock || 0)) : getTotalStock(liveProd);
+
+      if (maxStock === 0) {
+        showToast(`${liveProd.name} (${chosenColor.name} / ${chosenSize}) is Out of Stock`, 'error');
+        return false;
+      }
+
+      // Sum qty already in cart for the same exact variant SKU across custom/standard lines
+      const existingQtyForVariant = state.cart
+        .filter(
+          (i) =>
+            i.productId === liveProd.id &&
+            (variant ? i.variantSku === variant.sku : i.size === chosenSize && i.color?.name === chosenColor.name)
+        )
+        .reduce((sum, i) => sum + i.qty, 0);
+
+      if (existingQtyForVariant + qty > maxStock) {
+        showToast(
+          `Only ${maxStock} left in stock for ${chosenColor.name} / ${chosenSize}`,
+          'error'
+        );
+        return false;
+      }
+
+      const unitBasePrice = getEffectivePrice(liveProd, variant);
       const customPrice = custom
         ? (custom.monogramEnabled && custom.monogramText ? 350 : 0) + (custom.fit === 'Custom Tailored' ? 450 : 0)
         : 0;
       const customKey = custom ? JSON.stringify(custom) : 'std';
-      const lineId = `${product.id}__${chosenSize}__${chosenColor.name}__${customKey}`;
+      const lineId = `${liveProd.id}__${chosenSize}__${chosenColor.name}__${customKey}`;
 
       setState((prev) => {
         const idx = prev.cart.findIndex((i) => i.lineId === lineId);
         const nextCart = [...prev.cart];
         if (idx >= 0) {
-          nextCart[idx] = { ...nextCart[idx], qty: nextCart[idx].qty + qty };
+          nextCart[idx] = { ...nextCart[idx], qty: nextCart[idx].qty + qty, maxStock };
         } else {
           nextCart.push({
             lineId,
-            productId: product.id,
-            name: product.name,
-            price: product.price + customPrice,
-            basePrice: product.price,
+            productId: liveProd.id,
+            variantSku: variant?.sku || `${liveProd.sku || liveProd.id}-${chosenSize}`,
+            maxStock,
+            name: liveProd.name,
+            price: unitBasePrice + customPrice,
+            basePrice: unitBasePrice,
             customFee: customPrice,
-            image: chosenColor.image || product.images?.[0],
-            kidsArt: product.kidsArt || null,
-            fabric: custom?.fabric || product.fabric,
+            image: variant?.thumbImage || variant?.image || chosenColor.thumbImage || chosenColor.image || liveProd.images?.[0],
+            kidsArt: liveProd.kidsArt || null,
+            fabric: custom?.fabric || liveProd.fabric,
             size: chosenSize,
             color: chosenColor,
             qty,
@@ -277,20 +314,46 @@ export const StoreProvider = ({ children }) => {
         }
         return { ...prev, cart: nextCart };
       });
-      showToast(`${product.name} (${chosenSize}) added to bag`);
+      showToast(`${liveProd.name} (${chosenColor.name} • ${chosenSize}) added to bag`);
       setCartOpen(true);
+      return true;
     },
-    [showToast]
+    [state.products, state.cart, showToast]
   );
 
-  const updateCartQty = useCallback((lineId, delta) => {
-    setState((prev) => ({
-      ...prev,
-      cart: prev.cart
-        .map((item) => (item.lineId === lineId ? { ...item, qty: Math.max(0, item.qty + delta) } : item))
-        .filter((item) => item.qty > 0),
-    }));
-  }, []);
+  const updateCartQty = useCallback(
+    (lineId, delta) => {
+      if (delta > 0) {
+        const target = state.cart.find((i) => i.lineId === lineId);
+        if (target) {
+          const liveProd = state.products.find((p) => p.id === target.productId);
+          const liveVar = liveProd ? getVariant(liveProd, target.color?.name, target.size) : null;
+          const cap = liveVar ? Math.max(0, Number(liveVar.stock || 0)) : Number(target.maxStock ?? 99);
+          const otherLinesQty = state.cart
+            .filter(
+              (i) =>
+                i.lineId !== lineId &&
+                i.productId === target.productId &&
+                (liveVar ? i.variantSku === liveVar.sku : i.size === target.size && i.color?.name === target.color?.name)
+            )
+            .reduce((sum, i) => sum + i.qty, 0);
+
+          if (otherLinesQty + target.qty + delta > cap) {
+            showToast(`Only ${cap} available in stock for ${target.color?.name} / ${target.size}`, 'error');
+            return;
+          }
+        }
+      }
+
+      setState((prev) => ({
+        ...prev,
+        cart: prev.cart
+          .map((item) => (item.lineId === lineId ? { ...item, qty: Math.max(0, item.qty + delta) } : item))
+          .filter((item) => item.qty > 0),
+      }));
+    },
+    [state.cart, state.products, showToast]
+  );
 
   const removeFromCart = useCallback((lineId) => {
     setState((prev) => ({ ...prev, cart: prev.cart.filter((i) => i.lineId !== lineId) }));
@@ -349,9 +412,38 @@ export const StoreProvider = ({ children }) => {
 
   const placeOrder = useCallback(
     ({ customer, email, phone, city, address, paymentMethod }) => {
+      // Atomic pre-flight stock validation across all lines before deducting anything
+      const qtyBySku = new Map();
+      for (const item of state.cart) {
+        const key = `${item.productId}::${item.variantSku || `${item.color?.name}::${item.size}`}`;
+        qtyBySku.set(key, (qtyBySku.get(key) || 0) + item.qty);
+      }
+
+      for (const item of state.cart) {
+        const liveProd = state.products.find((p) => p.id === item.productId);
+        if (!liveProd) continue;
+        const liveVar = getVariant(liveProd, item.color?.name, item.size);
+        const key = `${item.productId}::${item.variantSku || `${item.color?.name}::${item.size}`}`;
+        const needed = qtyBySku.get(key) || item.qty;
+        const available = liveVar ? Math.max(0, Number(liveVar.stock || 0)) : getTotalStock(liveProd);
+
+        if (needed > available) {
+          showToast(
+            available === 0
+              ? `${liveProd.name} (${item.color?.name} / ${item.size}) is now Out of Stock!`
+              : `Only ${available} left for ${liveProd.name} (${item.color?.name} / ${item.size}). Update cart.`,
+            'error'
+          );
+          return null;
+        }
+      }
+
       const orderId = `VRE-${Math.floor(9050 + Math.random() * 900)}`;
       const summaryItems = state.cart
-        .map((i) => `${i.name} (${i.size}×${i.qty})${i.custom ? ' [Custom]' : ''}`)
+        .map(
+          (i) =>
+            `${i.name} [${i.color?.name || ''} • ${i.size}×${i.qty}${i.variantSku ? ` • ${i.variantSku}` : ''}]${i.custom ? ' [Custom]' : ''}`
+        )
         .join(', ');
       const newOrder = {
         id: orderId,
@@ -367,29 +459,86 @@ export const StoreProvider = ({ children }) => {
         customFlag: state.cart.some((i) => Boolean(i.custom)),
         status: state.cart.some((i) => Boolean(i.custom)) ? 'Tailoring' : 'Pending',
       };
-      setState((prev) => ({
-        ...prev,
-        orders: [newOrder, ...prev.orders],
-        cart: [],
-      }));
+
+      setState((prev) => {
+        // Deduct exact purchased qty from each matching Color + Size variant
+        const nextProducts = prev.products.map((prod) => {
+          const matchingLines = prev.cart.filter((c) => c.productId === prod.id);
+          if (matchingLines.length === 0) return prod;
+
+          const nextVariants = (prod.variants || []).map((v) => {
+            const deducted = matchingLines
+              .filter(
+                (c) =>
+                  (c.variantSku && c.variantSku === v.sku) ||
+                  (String(c.color?.name || '').toLowerCase() === String(v.color).toLowerCase() &&
+                    String(c.size).toLowerCase() === String(v.size).toLowerCase())
+              )
+              .reduce((sum, c) => sum + c.qty, 0);
+            if (deducted === 0) return v;
+            return { ...v, stock: Math.max(0, Number(v.stock || 0) - deducted) };
+          });
+
+          const totalRemaining = nextVariants.reduce((sum, v) => sum + Math.max(0, Number(v.stock || 0)), 0);
+          return { ...prod, variants: nextVariants, stock: totalRemaining };
+        });
+
+        return {
+          ...prev,
+          products: nextProducts,
+          orders: [newOrder, ...prev.orders],
+          cart: [],
+        };
+      });
+
       setAppliedPromo('');
-      showToast(`Order ${orderId} confirmed!`);
+      showToast(`Order ${orderId} confirmed — live stock updated!`);
       return newOrder;
     },
-    [state.cart, grandTotal, showToast]
+    [state.cart, state.products, grandTotal, showToast]
   );
 
   const setAdminLoggedIn = (val) => setState((prev) => ({ ...prev, adminLoggedIn: val }));
   const addProduct = (prod) => {
-    setState((prev) => ({ ...prev, products: [prod, ...prev.products] }));
-    showToast(`Added "${prod.name}" to catalog`);
+    const hydrated = hydrateProductVariants({
+      ...prod,
+      stock: Array.isArray(prod.variants) && prod.variants.length
+        ? prod.variants.reduce((sum, v) => sum + Math.max(0, Number(v.stock || 0)), 0)
+        : prod.stock,
+    });
+    setState((prev) => ({ ...prev, products: [hydrated, ...prev.products] }));
+    showToast(`Added "${hydrated.name}" (${hydrated.variants.length} variants) to catalog`);
   };
   const updateProduct = (id, patch) => {
     setState((prev) => ({
       ...prev,
-      products: prev.products.map((p) => (p.id === id ? { ...p, ...patch } : p)),
+      products: prev.products.map((p) => {
+        if (p.id !== id) return p;
+        const merged = { ...p, ...patch };
+        if (Array.isArray(patch.variants)) {
+          merged.stock = patch.variants.reduce((sum, v) => sum + Math.max(0, Number(v.stock || 0)), 0);
+        }
+        return merged;
+      }),
     }));
-    showToast('Product updated');
+    showToast('Product & variants updated');
+  };
+  const updateVariantStock = (productId, sku, newStock) => {
+    const qty = Math.max(0, Math.floor(Number(newStock) || 0));
+    setState((prev) => ({
+      ...prev,
+      products: prev.products.map((p) => {
+        if (p.id !== productId) return p;
+        const nextVariants = (p.variants || []).map((v) =>
+          v.sku === sku ? { ...v, stock: qty } : v
+        );
+        return {
+          ...p,
+          variants: nextVariants,
+          stock: nextVariants.reduce((sum, v) => sum + Math.max(0, Number(v.stock || 0)), 0),
+        };
+      }),
+    }));
   };
   const deleteProduct = (id) => {
     setState((prev) => ({ ...prev, products: prev.products.filter((p) => p.id !== id) }));
@@ -430,10 +579,13 @@ export const StoreProvider = ({ children }) => {
     showToast('Demo store & siteConfig reset to defaults');
   };
 
+  const lowStockVariants = useMemo(() => getLowStockVariants(state.products), [state.products]);
+
   return (
     <StoreContext.Provider
       value={{
         ...state,
+        lowStockVariants,
         // Backward-friendly shortcuts + full config builder
         siteConfig: activeConfig,
         publishedConfig: state.siteConfig,
@@ -466,7 +618,7 @@ export const StoreProvider = ({ children }) => {
         addToCart, updateCartQty, removeFromCart, clearCart,
         toggleWishlist, applyPromoCode, placeOrder,
         setTheme, dismissAnnouncement, updateAnnouncement, setAdminLoggedIn,
-        addProduct, updateProduct, deleteProduct,
+        addProduct, updateProduct, updateVariantStock, deleteProduct,
         updateOrderStatus, addPromo, togglePromo, resolveInquiry,
         updateUserProfile, resetDemoData,
       }}

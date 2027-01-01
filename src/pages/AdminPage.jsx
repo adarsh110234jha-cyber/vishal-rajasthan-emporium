@@ -15,13 +15,14 @@ import {
   AboutBuilderTab,
   BrandingPaletteTab,
 } from '../components/SiteBuilderTabs';
+import AdminProductManager from '../components/AdminProductManager';
 
 export const AdminPage = () => {
   const {
-    products, orders, promos, inquiries, siteConfig,
+    products, lowStockVariants, orders, promos, inquiries, siteConfig,
     announcementText, announcementCode, announcementVisible, updateAnnouncement,
     adminLoggedIn, setAdminLoggedIn,
-    addProduct, updateProduct, deleteProduct, updateOrderStatus,
+    updateOrderStatus,
     addPromo, togglePromo, resolveInquiry, resetDemoData,
   } = useStore();
 
@@ -234,7 +235,7 @@ export const AdminPage = () => {
                   { label: 'Order Value (Active)', value: formatINR(totalRevenue), note: '+18.4% vs last week' },
                   { label: 'Total Orders', value: orders.length, note: `${orders.filter((o) => o.status === 'Pending').length} awaiting dispatch` },
                   { label: 'Bespoke Lab Queue', value: customOrders, note: 'Custom fit / monograms' },
-                  { label: 'Low Stock Alerts', value: lowStock, note: '≤ 12 units remaining' },
+                  { label: 'Low / OOS Variants', value: lowStockVariants.length, note: `${lowStockVariants.filter((a) => a.stock === 0).length} out of stock` },
                 ].map((kpi) => (
                   <div key={kpi.label} className="admin-card">
                     <div style={{ fontSize: '0.76rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.08em', color: 'var(--ink-muted)' }}>{kpi.label}</div>
@@ -314,126 +315,7 @@ export const AdminPage = () => {
             </div>
           )}
 
-          {tab === 'products' && (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
-                <div>
-                  <span className="eyebrow">Inventory Manager</span>
-                  <h2 style={{ fontSize: '1.9rem', marginTop: 4 }}>Catalog ({products.length} items)</h2>
-                </div>
-                <button type="button" className="btn btn-primary" onClick={() => setShowAddProd((v) => !v)}>
-                  <Plus size={16} /> {showAddProd ? 'Cancel' : 'Add New Garment'}
-                </button>
-              </div>
-
-              {showAddProd && (
-                <form
-                  className="admin-card"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    if (!newProd.name.trim()) return;
-                    addProduct({
-                      id: `vre-custom-${Date.now()}`,
-                      sku: `VRE-${Math.floor(700 + Math.random() * 299)}`,
-                      ...newProd,
-                      price: Number(newProd.price),
-                      stock: Number(newProd.stock),
-                      comparePrice: Math.round(Number(newProd.price) * 1.2),
-                      rating: 4.9,
-                      reviews: 1,
-                      badge: 'New Drop',
-                      featured: true,
-                      newest: true,
-                      bestseller: false,
-                      description: 'Newly added garment from the Admin Studio.',
-                      care: 'Dry clean recommended.',
-                      images: [newProd.gender === 'women' ? './images/women-anarkali-wine.jpg' : './images/men-kurta-wine.jpg'],
-                      colors: [{ name: 'Deep Bordeaux', hex: '#531B24' }],
-                      sizes: newProd.gender === 'kids' ? ['4–5Y', '6–7Y', '8–9Y'] : ['S', 'M', 'L', 'XL'],
-                    });
-                    setNewProd({ name: '', gender: 'men', category: 'Kurtas & Ethnic', price: 4990, fabric: 'Chanderi Silk', gsm: '165 GSM', stock: 20, fit: 'Regular' });
-                    setShowAddProd(false);
-                  }}
-                >
-                  <h3 style={{ marginBottom: 14 }}>Create Catalog Item (Synced Live)</h3>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 12 }}>
-                    <div>
-                      <label className="field-label">Garment Name *</label>
-                      <input required className="input-pill" value={newProd.name} onChange={(e) => setNewProd({ ...newProd, name: e.target.value })} placeholder="Amber Zari Kurta" />
-                    </div>
-                    <div>
-                      <label className="field-label">Collection</label>
-                      <select className="input-pill" value={newProd.gender} onChange={(e) => setNewProd({ ...newProd, gender: e.target.value })}>
-                        <option value="men">Menswear</option>
-                        <option value="women">Womenswear</option>
-                        <option value="kids">Kids</option>
-                      </select>
-                    </div>
-                    <div>
-                      <label className="field-label">Category</label>
-                      <input className="input-pill" value={newProd.category} onChange={(e) => setNewProd({ ...newProd, category: e.target.value })} />
-                    </div>
-                    <div>
-                      <label className="field-label">Price (₹)</label>
-                      <input type="number" className="input-pill" value={newProd.price} onChange={(e) => setNewProd({ ...newProd, price: e.target.value })} />
-                    </div>
-                    <div>
-                      <label className="field-label">Fabric</label>
-                      <input className="input-pill" value={newProd.fabric} onChange={(e) => setNewProd({ ...newProd, fabric: e.target.value })} />
-                    </div>
-                    <div>
-                      <label className="field-label">Stock Qty</label>
-                      <input type="number" className="input-pill" value={newProd.stock} onChange={(e) => setNewProd({ ...newProd, stock: e.target.value })} />
-                    </div>
-                  </div>
-                  <button type="submit" className="btn btn-primary" style={{ marginTop: 14 }}>Publish to Storefront</button>
-                </form>
-              )}
-
-              <div className="admin-card admin-table-wrap">
-                <table className="admin-table">
-                  <thead>
-                    <tr><th>Item</th><th>Collection</th><th>Fabric</th><th>Price (₹)</th><th>Stock</th><th>Actions</th></tr>
-                  </thead>
-                  <tbody>
-                    {products.map((p) => (
-                      <tr key={p.id}>
-                        <td>
-                          <strong>{p.name}</strong>
-                          <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>{p.sku}</div>
-                        </td>
-                        <td style={{ textTransform: 'capitalize' }}>{p.kidGroup ? `Kids (${p.kidGroup})` : p.gender}</td>
-                        <td>{p.fabric}</td>
-                        <td>
-                          <input
-                            type="number"
-                            value={p.price}
-                            onChange={(e) => updateProduct(p.id, { price: Number(e.target.value) })}
-                            className="input-pill"
-                            style={{ width: 96, minHeight: 34, padding: '0 10px', fontSize: '0.82rem' }}
-                          />
-                        </td>
-                        <td>
-                          <input
-                            type="number"
-                            value={p.stock}
-                            onChange={(e) => updateProduct(p.id, { stock: Number(e.target.value) })}
-                            className="input-pill"
-                            style={{ width: 70, minHeight: 34, padding: '0 10px', fontSize: '0.82rem', color: p.stock <= 12 ? 'var(--logo-red)' : 'inherit', fontWeight: p.stock <= 12 ? 700 : 400 }}
-                          />
-                        </td>
-                        <td>
-                          <button type="button" className="btn-icon" style={{ width: 34, height: 34 }} onClick={() => deleteProduct(p.id)} aria-label="Delete product">
-                            <Trash2 size={15} color="var(--danger-crimson)" />
-                          </button>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          )}
+          {tab === 'products' && <AdminProductManager />}
 
           {tab === 'orders' && (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>

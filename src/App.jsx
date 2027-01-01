@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
-import { StoreProvider } from './context/StoreContext';
+import { StoreProvider, useStore } from './context/StoreContext';
 import {
   AnnouncementBar,
   Header,
@@ -28,7 +28,11 @@ import AdminPage from './pages/AdminPage';
 
 const ScrollManager = () => {
   const { pathname, hash } = useLocation();
+  const { setActiveProduct, setCustomizeProduct, setCartOpen } = useStore();
   useEffect(() => {
+    setActiveProduct(null);
+    setCustomizeProduct(null);
+    setCartOpen(false);
     if (hash) {
       const target = document.getElementById(hash.replace('#', ''));
       if (target) {

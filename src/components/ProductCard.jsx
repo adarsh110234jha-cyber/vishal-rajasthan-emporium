@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Heart, Star, Scissors, Droplets, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatINR } from '../data/catalog';
+import { getVariant, getColorStock, getTotalStock, getStockStatus, getEffectivePrice } from '../utils/variantUtils';
 import KidsGarmentArt from './KidsGarmentArt';
 
 export const ProductCard = ({ product }) => {
@@ -10,11 +11,29 @@ export const ProductCard = ({ product }) => {
 
   const isSaved = wishlist.includes(product.id);
   const currentColor = product.colors?.[selectedColorIdx] || product.colors?.[0];
-  const primaryImg = currentColor?.image || product.images?.[0];
-  const hoverImg = currentColor?.hoverImage || product.images?.[1] || primaryImg;
+
+  // Serve lightweight 400px thumbnail on grid cards when available, with lazy loading
+  const primaryImg =
+    currentColor?.thumbImage || currentColor?.image || product.thumbnails?.[0] || product.images?.[0];
+  const hoverImg =
+    currentColor?.hoverImage || product.thumbnails?.[1] || product.images?.[1] || primaryImg;
+
+  const totalStock = getTotalStock(product);
+  const colorStock = getColorStock(product, currentColor?.name);
+  const firstInStockSize =
+    product.sizes.find((sz) => {
+      const v = getVariant(product, currentColor?.name, sz);
+      return !v || v.stock > 0;
+    }) || product.sizes[0];
+
+  const defaultVariant = getVariant(product, currentColor?.name, firstInStockSize);
+  const displayPrice = getEffectivePrice(product, defaultVariant);
+  const stockState = getStockStatus(defaultVariant ? defaultVariant.stock : colorStock);
+  const isAllOut = totalStock === 0 || colorStock === 0;
+
   const discountPct =
-    product.comparePrice && product.comparePrice > product.price
-      ? Math.round(((product.comparePrice - product.price) / product.comparePrice) * 100)
+    product.comparePrice && product.comparePrice > displayPrice
+      ? Math.round(((product.comparePrice - displayPrice) / product.comparePrice) * 100)
       : 0;
 
   return (
@@ -51,8 +70,21 @@ export const ProductCard = ({ product }) => {
           </>
         ) : (
           <>
-            <img src={primaryImg} alt={product.name} className="product-img product-img-primary" loading="eager" />
-            <img src={hoverImg} alt={`${product.name} alternate view`} className="product-img product-img-hover" loading="eager" />
+            <img
+              src={primaryImg}
+              alt={product.name}
+              className="product-img product-img-primary"
+              loading="lazy"
+              decoding="async"
+              style={isAllOut ? { filter: 'grayscale(35%) opacity(0.75)' } : undefined}
+            />
+            <img
+              src={hoverImg}
+              alt={`${product.name} alternate view`}
+              className="product-img product-img-hover"
+              loading="lazy"
+              decoding="async"
+            />
           </>
         )}
 
@@ -60,10 +92,20 @@ export const ProductCard = ({ product }) => {
         <div className="product-media-top">
           <div style={{ display: 'flex', flexDirection: 'column', gap: 6, alignItems: 'flex-start' }}>
             <span className="gsm-badge">{product.gsm || product.fabric}</span>
-            {discountPct >= 15 && (
-              <span className="heritage-badge" style={{ background: 'rgba(255,253,249,0.92)' }}>
-                {discountPct}% OFF
+            {isAllOut ? (
+              <span className="status-pill status-pending" style={{ fontSize: '0.66rem' }}>
+                Out of Stock
               </span>
+            ) : stockState.level === 'low' ? (
+              <span className="status-pill status-tailoring" style={{ fontSize: '0.66rem' }}>
+                {stockState.label}
+              </span>
+            ) : (
+              discountPct >= 15 && (
+                <span className="heritage-badge" style={{ background: 'rgba(255,253,249,0.92)' }}>
+                  {discountPct}% OFF
+                </span>
+              )
             )}
           </div>
           <button
@@ -79,20 +121,30 @@ export const ProductCard = ({ product }) => {
           </button>
         </div>
 
-        {/* Hover Quick-Add Size Pills */}
+        {/* Hover Quick-Add Size Pills (with OOS sizes visually disabled) */}
         <div className="product-quick-bar" onClick={(e) => e.stopPropagation()}>
           <div className="quick-size-row" aria-label="Quick add size">
-            {product.sizes.slice(0, 6).map((sz) => (
-              <button
-                key={sz}
-                type="button"
-                className="quick-size-pill"
-                title={`Quick add size ${sz}`}
-                onClick={() => addToCart(product, { size: sz, color: currentColor })}
-              >
-                {sz}
-              </button>
-            ))}
+            {product.sizes.slice(0, 6).map((sz) => {
+              const v = getVariant(product, currentColor?.name, sz);
+              const oos = v ? Number(v.stock) === 0 : false;
+              return (
+                <button
+                  key={sz}
+                  type="button"
+                  disabled={oos}
+                  className="quick-size-pill"
+                  title={oos ? `${sz} — Out of Stock` : `Quick add size ${sz} (${v ? v.stock : 'available'})`}
+                  style={
+                    oos
+                      ? { opacity: 0.35, textDecoration: 'line-through', cursor: 'not-allowed' }
+                      : undefined
+                  }
+                  onClick={() => addToCart(product, { size: sz, color: currentColor })}
+                >
+                  {sz}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -113,26 +165,32 @@ export const ProductCard = ({ product }) => {
         </h3>
 
         <div className="product-price-row">
-          <span className="product-price">{formatINR(product.price)}</span>
-          {product.comparePrice && (
+          <span className="product-price">{formatINR(displayPrice)}</span>
+          {product.comparePrice && product.comparePrice > displayPrice && (
             <span className="product-compare">{formatINR(product.comparePrice)}</span>
           )}
         </div>
 
-        {/* Swatch dots (instant image swap) */}
+        {/* Swatch dots (instant image swap + color OOS fade) */}
         {product.colors?.length > 0 && (
           <div className="swatch-row" aria-label="Select color swatch">
-            {product.colors.map((c, idx) => (
-              <button
-                key={c.name}
-                type="button"
-                className={`swatch-dot ${idx === selectedColorIdx ? 'active' : ''}`}
-                style={{ backgroundColor: c.hex }}
-                title={c.name}
-                aria-label={`Select color ${c.name}`}
-                onClick={() => setSelectedColorIdx(idx)}
-              />
-            ))}
+            {product.colors.map((c, idx) => {
+              const cOut = getColorStock(product, c.name) === 0;
+              return (
+                <button
+                  key={c.name}
+                  type="button"
+                  className={`swatch-dot ${idx === selectedColorIdx ? 'active' : ''}`}
+                  style={{
+                    backgroundColor: c.hex,
+                    opacity: cOut ? 0.35 : 1,
+                  }}
+                  title={cOut ? `${c.name} (Out of Stock)` : c.name}
+                  aria-label={`Select color ${c.name}`}
+                  onClick={() => setSelectedColorIdx(idx)}
+                />
+              );
+            })}
             <span style={{ fontSize: '0.73rem', color: 'var(--ink-muted)', marginLeft: 4 }}>
               {currentColor?.name}
             </span>
@@ -165,10 +223,16 @@ export const ProductCard = ({ product }) => {
           <button
             type="button"
             className="btn btn-primary btn-sm"
-            style={{ minHeight: 38, padding: '0 14px' }}
-            onClick={() => addToCart(product, { size: product.sizes[1] || product.sizes[0], color: currentColor })}
+            disabled={isAllOut}
+            style={{
+              minHeight: 38,
+              padding: '0 14px',
+              opacity: isAllOut ? 0.5 : 1,
+              cursor: isAllOut ? 'not-allowed' : 'pointer',
+            }}
+            onClick={() => addToCart(product, { size: firstInStockSize, color: currentColor })}
           >
-            Add
+            {isAllOut ? 'Sold Out' : 'Add'}
           </button>
         </div>
       </div>

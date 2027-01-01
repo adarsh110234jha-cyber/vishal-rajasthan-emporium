@@ -4,6 +4,7 @@ import {
 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { formatINR, SAMPLE_REVIEWS } from '../data/catalog';
+import { getVariant, getColorStock, getStockStatus, getEffectivePrice } from '../utils/variantUtils';
 import KidsGarmentArt from './KidsGarmentArt';
 
 // Reusable Bespoke Customization Controls (used inline on Home & inside Modal)
@@ -213,12 +214,13 @@ export const CustomizationModal = () => {
 
 export const ProductDetailModal = () => {
   const {
-    activeProduct, setActiveProduct, addToCart, toggleWishlist, wishlist, setSizeGuideOpen,
+    products, activeProduct, setActiveProduct, addToCart, toggleWishlist, wishlist, setSizeGuideOpen,
   } = useStore();
 
   const [imgIdx, setImgIdx] = useState(0);
   const [colorIdx, setColorIdx] = useState(0);
   const [size, setSize] = useState('');
+  const [qty, setQty] = useState(1);
   const [zoomOrigin, setZoomOrigin] = useState('center center');
   const [zoomed, setZoomed] = useState(false);
   const [openAcc, setOpenAcc] = useState('fabric');
@@ -234,11 +236,25 @@ export const ProductDetailModal = () => {
 
   if (!activeProduct) return null;
 
-  const chosenSize = size && activeProduct.sizes.includes(size) ? size : activeProduct.sizes[1] || activeProduct.sizes[0];
-  const chosenColor = activeProduct.colors?.[colorIdx] || activeProduct.colors?.[0];
-  const isSaved = wishlist.includes(activeProduct.id);
-  const gallery = activeProduct.images?.length ? activeProduct.images : ['./images/hero-editorial.jpg'];
-  const activeSrc = gallery[imgIdx] || gallery[0];
+  // Always read the live product from store so stock deductions reflect instantly
+  const liveProduct = products.find((p) => p.id === activeProduct.id) || activeProduct;
+  const safeColorIdx = colorIdx < (liveProduct.colors?.length || 1) ? colorIdx : 0;
+  const chosenColor = liveProduct.colors?.[safeColorIdx] || liveProduct.colors?.[0];
+  const chosenSize = size && liveProduct.sizes.includes(size) ? size : liveProduct.sizes[1] || liveProduct.sizes[0];
+  const activeVariant = getVariant(liveProduct, chosenColor?.name, chosenSize);
+  const variantStock = activeVariant ? Math.max(0, Number(activeVariant.stock || 0)) : 20;
+  const stockInfo = getStockStatus(variantStock);
+  const isOutOfStock = variantStock === 0;
+  const safeQty = isOutOfStock ? 1 : Math.min(qty, variantStock);
+  const unitPrice = getEffectivePrice(liveProduct, activeVariant);
+
+  const isSaved = wishlist.includes(liveProduct.id);
+  const gallery = liveProduct.images?.length ? liveProduct.images : ['./images/hero-editorial.jpg'];
+  const activeSrc =
+    (activeVariant?.image && imgIdx === 0 ? activeVariant.image : null) ||
+    (chosenColor?.image && imgIdx === 0 ? chosenColor.image : null) ||
+    gallery[imgIdx] ||
+    gallery[0];
 
   const extra = customOn
     ? (customCfg.fit === 'Custom Tailored' ? 450 : 0) + (customCfg.monogramEnabled && customCfg.monogramText ? 350 : 0)
@@ -265,31 +281,32 @@ export const ProductDetailModal = () => {
               onMouseEnter={() => setZoomed(true)}
               onMouseLeave={() => setZoomed(false)}
             >
-              {activeProduct.kidsArt ? (
+              {liveProduct.kidsArt ? (
                 <KidsGarmentArt
-                  art={{ ...activeProduct.kidsArt, primary: chosenColor?.hex || activeProduct.kidsArt.primary }}
-                  title={activeProduct.name}
+                  art={{ ...liveProduct.kidsArt, primary: chosenColor?.hex || liveProduct.kidsArt.primary }}
+                  title={liveProduct.name}
                   isHover={imgIdx === 1}
                 />
               ) : (
                 <img
                   src={activeSrc}
-                  alt={activeProduct.name}
+                  alt={liveProduct.name}
+                  loading="eager"
                   style={{
                     transformOrigin: zoomOrigin,
                     transform: zoomed ? 'scale(1.65)' : 'scale(1)',
                   }}
                 />
               )}
-              {activeProduct.badge && (
+              {liveProduct.badge && (
                 <span className="gsm-badge" style={{ position: 'absolute', top: 14, left: 14 }}>
-                  {activeProduct.badge}
+                  {liveProduct.badge}
                 </span>
               )}
             </div>
 
             <div className="pdp-thumbs">
-              {(activeProduct.kidsArt ? [0, 1] : gallery).map((item, i) => (
+              {(liveProduct.kidsArt ? [0, 1] : gallery).map((item, i) => (
                 <button
                   key={i}
                   type="button"
@@ -297,10 +314,10 @@ export const ProductDetailModal = () => {
                   onClick={() => setImgIdx(i)}
                   aria-label={`View angle ${i + 1}`}
                 >
-                  {activeProduct.kidsArt ? (
-                    <KidsGarmentArt art={activeProduct.kidsArt} isHover={i === 1} />
+                  {liveProduct.kidsArt ? (
+                    <KidsGarmentArt art={liveProduct.kidsArt} isHover={i === 1} />
                   ) : (
-                    <img src={item} alt="" />
+                    <img src={liveProduct.thumbnails?.[i] || item} alt="" loading="lazy" decoding="async" />
                   )}
                 </button>
               ))}
@@ -310,55 +327,79 @@ export const ProductDetailModal = () => {
           {/* Details */}
           <div>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
-              <span className="eyebrow">{activeProduct.category}</span>
+              <span className="eyebrow">{liveProduct.category}</span>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 5, fontSize: '0.84rem', fontWeight: 700, color: 'var(--primary-dark)' }}>
                 <Star size={14} fill="var(--gold-antique)" color="var(--gold-antique)" />
-                {activeProduct.rating} ({activeProduct.reviews} reviews)
+                {liveProduct.rating} ({liveProduct.reviews} reviews)
               </span>
             </div>
 
-            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)', margin: '10px 0 12px' }}>{activeProduct.name}</h2>
+            <h2 style={{ fontSize: 'clamp(1.6rem, 2.8vw, 2.3rem)', margin: '10px 0 8px' }}>{liveProduct.name}</h2>
+
+            {/* Dynamic Variant SKU + Live Stock Status */}
+            <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+              <span
+                className={`status-pill ${
+                  stockInfo.level === 'out'
+                    ? 'status-pending'
+                    : stockInfo.level === 'low'
+                    ? 'status-tailoring'
+                    : 'status-delivered'
+                }`}
+              >
+                {stockInfo.label}
+              </span>
+              {activeVariant?.sku && (
+                <code style={{ fontSize: '0.72rem', color: 'var(--ink-muted)', background: 'var(--bg-cream)', padding: '3px 8px', borderRadius: 8 }}>
+                  SKU: {activeVariant.sku}
+                </code>
+              )}
+            </div>
 
             <div style={{ display: 'flex', alignItems: 'baseline', gap: 12, marginBottom: 16 }}>
               <span style={{ fontSize: '1.55rem', fontWeight: 700, color: 'var(--primary-dark)' }}>
-                {formatINR(activeProduct.price + extra)}
+                {formatINR(unitPrice + extra)}
               </span>
-              {activeProduct.comparePrice && (
+              {liveProduct.comparePrice && liveProduct.comparePrice > unitPrice && (
                 <span style={{ fontSize: '1rem', color: 'var(--ink-muted)', textDecoration: 'line-through' }}>
-                  {formatINR(activeProduct.comparePrice)}
+                  {formatINR(liveProduct.comparePrice)}
                 </span>
               )}
               <span style={{ fontSize: '0.78rem', color: 'var(--success-sage)', fontWeight: 600 }}>Inclusive of all taxes</span>
             </div>
 
             <p style={{ fontSize: '0.92rem', color: 'var(--ink-secondary)', lineHeight: 1.68, marginBottom: 20 }}>
-              {activeProduct.description}
+              {liveProduct.description}
             </p>
 
             {/* Color Swatches */}
             <div className="option-group">
               <div className="option-label"><span>Color: {chosenColor?.name}</span></div>
               <div className="swatch-row">
-                {activeProduct.colors?.map((c, idx) => (
-                  <button
-                    key={c.name}
-                    type="button"
-                    className={`swatch-dot ${idx === colorIdx ? 'active' : ''}`}
-                    style={{ backgroundColor: c.hex, width: 28, height: 28 }}
-                    onClick={() => {
-                      setColorIdx(idx);
-                      if (c.image) {
-                        const found = gallery.indexOf(c.image);
-                        if (found >= 0) setImgIdx(found);
-                      }
-                    }}
-                    title={c.name}
-                  />
-                ))}
+                {liveProduct.colors?.map((c, idx) => {
+                  const cOut = getColorStock(liveProduct, c.name) === 0;
+                  return (
+                    <button
+                      key={c.name}
+                      type="button"
+                      className={`swatch-dot ${idx === safeColorIdx ? 'active' : ''}`}
+                      style={{ backgroundColor: c.hex, width: 28, height: 28, opacity: cOut ? 0.35 : 1 }}
+                      onClick={() => {
+                        setColorIdx(idx);
+                        setQty(1);
+                        if (c.image) {
+                          const found = gallery.indexOf(c.image);
+                          setImgIdx(found >= 0 ? found : 0);
+                        }
+                      }}
+                      title={cOut ? `${c.name} (Out of Stock)` : c.name}
+                    />
+                  );
+                })}
               </div>
             </div>
 
-            {/* Sizes + Size Guide Trigger */}
+            {/* Sizes + Size Guide Trigger (Visually disable OOS sizes) */}
             <div className="option-group">
               <div className="option-label">
                 <span>Select Size</span>
@@ -371,18 +412,58 @@ export const ProductDetailModal = () => {
                 </button>
               </div>
               <div className="option-pills">
-                {activeProduct.sizes.map((s) => (
-                  <button
-                    key={s}
-                    type="button"
-                    className={`option-pill ${chosenSize === s ? 'active' : ''}`}
-                    onClick={() => setSize(s)}
-                  >
-                    {s}
-                  </button>
-                ))}
+                {liveProduct.sizes.map((s) => {
+                  const v = getVariant(liveProduct, chosenColor?.name, s);
+                  const oos = v ? Number(v.stock) === 0 : false;
+                  return (
+                    <button
+                      key={s}
+                      type="button"
+                      className={`option-pill ${chosenSize === s ? 'active' : ''}`}
+                      style={
+                        oos
+                          ? { opacity: 0.42, textDecoration: 'line-through', borderStyle: 'dashed' }
+                          : undefined
+                      }
+                      title={oos ? `${chosenColor?.name} / ${s} — Out of Stock` : `${s} (${v ? v.stock : ''} left)`}
+                      onClick={() => {
+                        setSize(s);
+                        setQty(1);
+                      }}
+                    >
+                      {s}
+                    </button>
+                  );
+                })}
               </div>
             </div>
+
+            {/* Quantity Stepper capped to Variant Stock */}
+            {!isOutOfStock && (
+              <div className="option-group" style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+                <span style={{ fontSize: '0.78rem', fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.1em', color: 'var(--primary-dark)' }}>
+                  Qty:
+                </span>
+                <div className="qty-control" style={{ height: 38 }}>
+                  <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} aria-label="Decrease quantity">−</button>
+                  <span style={{ minWidth: 32 }}>{safeQty}</span>
+                  <button
+                    type="button"
+                    disabled={safeQty >= variantStock}
+                    style={safeQty >= variantStock ? { opacity: 0.35, cursor: 'not-allowed' } : undefined}
+                    onClick={() => setQty((q) => Math.min(variantStock, q + 1))}
+                    aria-label="Increase quantity"
+                  >
+                    +
+                  </button>
+                </div>
+                {stockInfo.level === 'low' && (
+                  <span style={{ fontSize: '0.78rem', fontWeight: 600, color: 'var(--warning-amber)' }}>
+                    Max {variantStock} available
+                  </span>
+                )}
+              </div>
+            )}
 
             {/* Customize This Garment toggle */}
             <div style={{ margin: '18px 0', padding: 16, borderRadius: 20, background: 'var(--bg-cream)', border: '1px solid var(--border-subtle)' }}>
@@ -403,22 +484,30 @@ export const ProductDetailModal = () => {
               )}
             </div>
 
-            {/* CTA Buttons */}
+            {/* CTA Buttons (Disabled if selected Color + Size is Out of Stock) */}
             <div style={{ display: 'flex', gap: 10, marginTop: 18 }}>
               <button
                 type="button"
+                disabled={isOutOfStock}
                 className="btn btn-primary btn-lg"
-                style={{ flex: 1 }}
+                style={{
+                  flex: 1,
+                  opacity: isOutOfStock ? 0.5 : 1,
+                  cursor: isOutOfStock ? 'not-allowed' : 'pointer',
+                }}
                 onClick={() => {
-                  addToCart(activeProduct, {
+                  const ok = addToCart(liveProduct, {
                     size: chosenSize,
                     color: chosenColor,
+                    qty: safeQty,
                     custom: customOn ? customCfg : null,
                   });
-                  setActiveProduct(null);
+                  if (ok) setActiveProduct(null);
                 }}
               >
-                Add to Bag • {formatINR(activeProduct.price + extra)}
+                {isOutOfStock
+                  ? 'Out of Stock'
+                  : `Add to Bag • ${formatINR((unitPrice + extra) * safeQty)}`}
               </button>
               <button
                 type="button"
@@ -487,22 +576,29 @@ export const ProductDetailModal = () => {
         {/* Sticky Mobile Bottom Add to Cart Bar */}
         <div className="mobile-sticky-pdp-bar">
           <div>
-            <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>Size {chosenSize}</div>
-            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary-dark)' }}>{formatINR(activeProduct.price + extra)}</div>
+            <div style={{ fontSize: '0.72rem', color: 'var(--ink-muted)' }}>
+              {chosenColor?.name} • {chosenSize}
+            </div>
+            <div style={{ fontSize: '1.1rem', fontWeight: 700, color: 'var(--primary-dark)' }}>
+              {formatINR((unitPrice + extra) * safeQty)}
+            </div>
           </div>
           <button
             type="button"
+            disabled={isOutOfStock}
             className="btn btn-primary"
+            style={{ opacity: isOutOfStock ? 0.5 : 1, cursor: isOutOfStock ? 'not-allowed' : 'pointer' }}
             onClick={() => {
-              addToCart(activeProduct, {
+              const ok = addToCart(liveProduct, {
                 size: chosenSize,
                 color: chosenColor,
+                qty: safeQty,
                 custom: customOn ? customCfg : null,
               });
-              setActiveProduct(null);
+              if (ok) setActiveProduct(null);
             }}
           >
-            Add to Bag
+            {isOutOfStock ? 'Out of Stock' : 'Add to Bag'}
           </button>
         </div>
       </div>

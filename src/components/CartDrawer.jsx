@@ -68,7 +68,7 @@ export const CartDrawer = () => {
                     <KidsGarmentArt art={item.kidsArt} />
                   </div>
                 ) : (
-                  <img src={item.image} alt={item.name} className="cart-item-img" />
+                  <img src={item.image} alt={item.name} className="cart-item-img" loading="lazy" />
                 )}
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', gap: 8 }}>
@@ -86,6 +86,11 @@ export const CartDrawer = () => {
                   </div>
                   <div style={{ fontSize: '0.76rem', color: 'var(--ink-muted)', marginTop: 3 }}>
                     {item.color?.name} • Size {item.size}
+                    {item.variantSku && (
+                      <span style={{ display: 'block', fontFamily: 'monospace', fontSize: '0.68rem', opacity: 0.85 }}>
+                        SKU: {item.variantSku}
+                      </span>
+                    )}
                   </div>
                   {item.custom && (
                     <div style={{ marginTop: 6, padding: '5px 9px', borderRadius: 10, background: 'var(--sand-divider)', fontSize: '0.71rem', color: 'var(--primary-dark)', fontWeight: 600 }}>
@@ -99,7 +104,13 @@ export const CartDrawer = () => {
                         <Minus size={12} />
                       </button>
                       <span>{item.qty}</span>
-                      <button type="button" onClick={() => updateCartQty(item.lineId, 1)} aria-label="Increase quantity">
+                      <button
+                        type="button"
+                        onClick={() => updateCartQty(item.lineId, 1)}
+                        aria-label="Increase quantity"
+                        disabled={item.maxStock !== undefined && item.qty >= item.maxStock}
+                        style={item.maxStock !== undefined && item.qty >= item.maxStock ? { opacity: 0.35, cursor: 'not-allowed' } : undefined}
+                      >
                         <Plus size={12} />
                       </button>
                     </div>
@@ -271,7 +282,7 @@ export const CheckoutModal = () => {
                 e.preventDefault();
                 if (!customer.trim()) return;
                 const order = placeOrder({ customer, email, phone, city, address, paymentMethod });
-                setConfirmed(order);
+                if (order) setConfirmed(order);
               }}
               style={{ display: 'flex', flexDirection: 'column', gap: 13 }}
             >
